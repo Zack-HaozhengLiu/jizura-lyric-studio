@@ -1,0 +1,30 @@
+{
+  "name": "jizura-lyric-studio",
+  "version": "0.13.0-fork.1",
+  "private": true,
+  "type": "module",
+  "description": "JIZURA 页面工程化优化版：基于 JIZURA v0.13.0（MIT）的歌词动态影像工作台，补充分段编辑、锁定防护、可复现编排与四语言说明书",
+  "author": "Zack-HaozhengLiu",
+  "license": "MIT",
+  "homepage": "https://zack-haozhengliu.github.io/jizura-lyric-studio/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zack-HaozhengLiu/jizura-lyric-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/issues"
+  },
+  "keywords": [
+    "lyric-video",
+    "kinetic-typography",
+    "jizura",
+    "canvas",
+    "mp4"
+  ],
+  "scripts": {
+    "build:web": "python build.py",
+    "build:ae": "python build_ae.py",
+    "build:cep": "python build_cep.py",
+    "serve": "python serve.py"
+  }
+}

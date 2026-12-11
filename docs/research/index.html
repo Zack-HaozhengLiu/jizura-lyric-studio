@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIZURA 页面工程化优化 · 研究文档</title>
+<meta name="description" content="把随机歌词影像工具推进为可控、可复现的制作工作台：JIZURA 页面工程化优化的背景、方法、验证与致谢。">
+<style>
+  :root{
+    --ink:#1d1c1a;
+    --muted:#6a6459;
+    --line:#e3ddd0;
+    --paper:#fbfaf7;
+    --panel:#ffffff;
+    --accent:#8a5a12;
+    --link:#8a5a12;
+    --soft:#f4efe3;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Microsoft YaHei",serif;
+    font-size:17px;line-height:1.9;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:56px 28px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .kicker{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:12.5px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin:0 0 12px}
+  h1{font-size:32px;line-height:1.4;margin:0 0 10px;letter-spacing:.01em}
+  .sub{font-size:18px;color:#4a443a;margin:0 0 10px}
+  .byline{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:13.5px;color:var(--muted);margin:0}
+  h2{font-size:21px;margin:52px 0 14px;padding-left:12px;border-left:4px solid var(--accent)}
+  h3{font-size:17.5px;margin:28px 0 8px}
+  p{margin:12px 0}
+  a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(138,90,18,.28)}
+  a:hover{border-bottom-color:var(--link)}
+  .abstract{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 24px;margin:24px 0}
+  .abstract p{font-size:16px;text-align:justify;margin:8px 0}
+  .keywords{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:13.5px;color:var(--muted);margin-top:10px}
+  ol.toc{padding-left:24px}
+  ol.toc li{margin:5px 0}
+  ol.toc .note{color:var(--muted);font-size:13.5px}
+  ul.contrib{padding-left:22px}
+  ul.contrib li{margin:7px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:15px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);white-space:nowrap}
+  blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--line);color:var(--muted);background:#f7f4ec}
+  code,pre{font-family:Consolas,"Courier New",monospace;font-size:13.5px}
+  pre{background:#f4efe3;border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow:auto;line-height:1.65}
+  .note{background:#f3f6f8;border-left:3px solid #7e93a5;padding:10px 16px;margin:20px 0;font-size:15px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted)}
+  @media (max-width:700px){
+    .wrap{padding:34px 18px 64px}
+    h1{font-size:25px} h2{font-size:19px}
+    body{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">研 究 文 档 · 工 程 研 究 记 录</p>
+  <h1>JIZURA 页面工程化优化</h1>
+  <p class="sub">把随机歌词影像工具推进为可控、可复现的制作工作台</p>
+  <p class="byline">Zack-HaozhengLiu · 2026-12-11 · 基线 JIZURA v0.13.0（hakoniwa，MIT License） · 版本 v0.13.0-fork.1</p>
+</header>
+
+<div class="abstract">
+  <p><strong>摘要</strong>　JIZURA 是一套在浏览器中运行的歌词动态影像（文字PV）生成工具：放入歌词与音乐，系统按节拍切分行与镜头，从 1,700 余个动效部件中随机组合，直接导出 MP4，并可交给 After Effects 重建。它把过去依赖专业后期软件的工作压缩为「放入歌词、随机一版、导出」，并以 MIT 许可开源，形成了活跃的派生版生态。</p>
+  <p>但随机优先的设计在真实制作中会遇到四类摩擦：结果不可预期、局部不可修改、编排不可复现、界面状态不可保持。既有派生版多在<strong>内容层</strong>扩展（新增动效、抒情引擎、合成模式、实时演出），较少处理<strong>页面工程层</strong>——编辑模型、状态管理、导航、持久化与构建文档。本文提出「JIZURA 页面工程化优化」方向：在不改动渲染管线与工程格式的前提下，补上专业制作所需的控制面，并给出实现与工程验证。</p>
+  <p class="keywords">关键词：歌词动态影像 · 文字PV · 随机生成 · 可复现性 · 页面工程 · 人机协作</p>
+</div>
+
+<h2>主要贡献</h2>
+<ul class="contrib">
+  <li>区分歌词影像工具的「内容层」与「页面工程层」两类改进，并给出问题框架。</li>
+  <li>提出分段数据模型与「全片 / 第 N 段」编辑目标路由，使全局设置可按段覆盖且兼容旧工程。</li>
+  <li>设计随机确认、全片/本段锁定、自动锁与段级种子，让随机结果可保留、可回退、可复现。</li>
+  <li>以来源标签复用、双向导航、布局持久化与底栏定高，降低长时间编辑的认知与操作成本。</li>
+  <li>交付四语言界面、四语言说明书与本文档，形成可复现的发布与文档流程。</li>
+</ul>
+
+<h2>章节</h2>
+<ol class="toc">
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/01-引言与问题背景.md">引言与问题背景</a><span class="note">　随机生成的四类摩擦、研究问题与方法</span></li>
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/02-开山之作：JIZURA%20的架构与设计.md">开山之作：JIZURA 的架构与设计</a><span class="note">　单页架构、规划/渲染分离、内容模型与设计评价</span></li>
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/03-相关工作与版本演进.md">相关工作与版本演进</a><span class="note">　v0.6→v0.13 演进、各派生版横向对比、研究空白</span></li>
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/04-研究方向：页面工程化优化.md">研究方向：页面工程化优化</a><span class="note">　五条设计原则、范围与非目标、关键取舍</span></li>
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/05-方法与实现.md">方法与实现</a><span class="note">　分段模型、编辑路由、随机防护、撤销、筛选、导航、构建</span></li>
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/06-验证与结果.md">验证与结果</a><span class="note">　无头浏览器验证方法、功能对照与效度限制</span></li>
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/07-讨论：局限与未来工作.md">讨论：局限与未来工作</a><span class="note">　设计边界、评测缺口、许可与维护</span></li>
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/08-参考文献.md">参考文献</a><span class="note">　全部附链接，2026-12-11 核对</span></li>
+  <li><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/09-致谢.md">致谢</a><span class="note">　原作者、社区贡献者、派生版、字体与开源软件</span></li>
+</ol>
+
+<h2>研究问题与对应机制</h2>
+<table>
+  <tr><th>研究问题</th><th>机制</th><th>可观察结果</th></tr>
+  <tr><td>RQ1 局部可控</td><td>分段数据模型、稀疏 patch、按段解析到镜头</td><td>同一首歌不同段可有不同风格/特效/种子，旧工程可直接打开</td></tr>
+  <tr><td>RQ2 随机可逆</td><td>随机确认、自动锁、全片/本段锁定、快照撤销树</td><td>取消随机不改数据；锁定行在随机后保留；可逐步撤销</td></tr>
+  <tr><td>RQ3 快速发现</td><td>39 风格多选、来源/效果标签筛选、来源角标</td><td>来源 11 项与角标同源；标签并集再与名称交集</td></tr>
+  <tr><td>RQ3 导航闭环</td><td>chip/行/时间轴双向跳转、吸顶、布局持久化</td><td>点时间轴会切段、滚动并高亮对应行</td></tr>
+  <tr><td>RQ4 稳定交付</td><td>四语言替换表构建、双路线导览、四语言说明书</td><td>四版界面无漏译；说明书 28 图与界面一致</td></tr>
+</table>
+
+<h2>如何阅读与引用</h2>
+<p>只想快速了解结论，先读上面的摘要与贡献；关心实现，读第 4、5 章；关心出处，读第 3、8 章。各章以 Markdown 保存在本目录，可直接在 GitHub 阅读、diff 与引用。</p>
+<blockquote>本文为工程研究记录，不是经过同行评审的论文。验证以页面可观察行为为主，未进行用户实验；相关限制在第 6、7 章明确说明。</blockquote>
+<pre>Zack-HaozhengLiu. (2026). JIZURA 页面工程化优化：把随机歌词影像工具推进为可控、
+可复现的制作工作台 (v0.13.0-fork.1) [Computer software].
+https://github.com/Zack-HaozhengLiu/jizura-lyric-studio</pre>
+
+<div class="note">
+  <strong>许可与致谢：</strong>本文档以 CC BY 4.0 提供，引用请保留作者与来源链接。项目代码以 MIT 发布，保留上游 hakoniwa 的版权声明；第三方项目、字体与素材归各自权利人。完整致谢见 <a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/09-致谢.md">09-致谢</a>。
+</div>
+
+<footer>
+  <p>JIZURA 页面工程化优化 · v0.13.0-fork.1 · 2026-12-11 · 非官方派生版，基于 JIZURA v0.13.0（MIT）。<br>
+  返回：<a href="../manual/manual-zh-hans.html">简体中文说明书</a> · <a href="../../">在线使用</a> · <a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio">GitHub 仓库</a></p>
+</footer>
+
+</div>
+</body>
+</html>

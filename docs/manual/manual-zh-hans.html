@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIZURA 使用说明书</title>
+<style>
+  :root{
+    --ink:#1f1d1a;
+    --muted:#6b665e;
+    --line:#e2ddd2;
+    --paper:#fbfaf7;
+    --panel:#ffffff;
+    --accent:#b07d12;
+    --mint:#1f8f5f;
+    --tip-bg:#fff8e7;
+    --note-bg:#f3f6f8;
+    --new-bg:#e8f6ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:16px;line-height:1.85;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:52px 28px 90px}
+  header.hero{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700;margin:0 0 8px}
+  h1{font-size:34px;line-height:1.35;margin:0 0 12px}
+  .sub{font-size:15px;color:var(--muted);margin:0}
+  .meta{font-size:13px;color:var(--muted);margin-top:14px}
+  .langs{font-size:13px;color:var(--muted);margin-top:10px}
+  .langs a{color:var(--accent);text-decoration:none;margin:0 4px}
+  .langs a:first-child{margin-left:0}
+  .langs .cur{color:var(--ink);font-weight:700;margin:0 4px}
+  h2{font-size:24px;line-height:1.4;margin:58px 0 16px;padding-left:12px;border-left:5px solid var(--accent)}
+  h3{font-size:18px;line-height:1.5;margin:32px 0 10px}
+  h4{font-size:16px;margin:22px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:6px 0}
+  strong{font-weight:700}
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 24px;margin:28px 0 8px}
+  nav.toc h2{font-size:16px;margin:0 0 8px;border:0;padding:0}
+  nav.toc ol{margin:0;padding-left:20px;font-size:15px}
+  nav.toc li{margin:3px 0}
+  figure{margin:26px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px}
+  figure img{display:block;width:100%;height:auto;border-radius:3px}
+  figure.small img{max-width:560px;margin:0 auto}
+  figcaption{font-size:13px;line-height:1.7;color:var(--muted);margin-top:9px;text-align:center}
+  table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+  th{background:#f3efe5;font-weight:700;white-space:nowrap}
+  td ul{margin:2px 0;padding-left:18px}
+  .tip,.note{border-left:4px solid var(--accent);background:var(--tip-bg);padding:12px 16px;margin:18px 0;border-radius:0 4px 4px 0}
+  .note{border-left-color:#7e93a5;background:var(--note-bg)}
+  .tip p,.note p{margin:4px 0}
+  .label{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+  .new{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;background:var(--new-bg);color:var(--mint);font-size:12px;font-weight:700;vertical-align:2px;letter-spacing:.04em}
+  kbd{display:inline-block;padding:1px 6px;border:1px solid #cfc8ba;border-bottom-width:2px;border-radius:4px;background:#fff;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5;color:#3a352d}
+  code{font-family:Consolas,"Courier New",monospace;font-size:13.5px;background:#f3efe5;border-radius:3px;padding:1px 5px}
+  .steps{counter-reset:step;list-style:none;padding-left:0}
+  .steps>li{counter-increment:step;position:relative;padding-left:38px;margin:14px 0}
+  .steps>li::before{content:counter(step);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:700;text-align:center;line-height:26px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .imgrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  .imgrow figure{margin:0}
+  .ui{display:inline-block;padding:0 6px;border:1px solid #d8d1c3;border-bottom-width:2px;border-radius:4px;background:#fff;font-size:14px;font-weight:600;color:#4a4338;line-height:1.6}
+  .updates{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 24px;margin:18px 0 8px}
+  .updates h2{font-size:16px;margin:0 0 8px;border:0;padding:0}
+  .updates ol{font-size:14.5px;margin:0;padding-left:22px}
+  .updates a{color:var(--accent);text-decoration:none}
+  @media (max-width:700px){
+    .wrap{padding:32px 18px 60px}
+    h1{font-size:26px} h2{font-size:21px}
+    .two-col,.imgrow{grid-template-columns:1fr}
+    table{font-size:13.5px} th{white-space:normal}
+  }
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    figure{break-inside:avoid;page-break-inside:avoid}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">简 体 中 文 · 正 式 发 布 版</p>
+  <h1>JIZURA 使用说明书</h1>
+  <p class="sub">适用于 JIZURA 页面工程化优化版（基于 JIZURA v0.13.0）</p>
+  <p class="meta">作者：Zack-HaozhengLiu　·　日期：2026-12-11</p>
+  <p class="langs">语言：<span class="cur">简体中文</span><a href="manual-zh-hant.html">繁體中文</a><a href="manual-en.html">English</a><a href="manual-ja.html">日本語</a></p>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">三分钟做出第一版</a></li>
+    <li><a href="#s2">界面总览与三栏布局</a></li>
+    <li><a href="#s3">主题：39 个具体风格多选</a></li>
+    <li><a href="#s4">角标：一眼看出部件来源</a></li>
+    <li><a href="#s5">随机系统与种子</a></li>
+    <li><a href="#s6">锁定与保护：全片 / 本段</a></li>
+    <li><a href="#s7">撤销、历史与自动保存</a></li>
+    <li><a href="#s8">分段编辑：只改一部分</a></li>
+    <li><a href="#s9">行、镜头与时间轴</a></li>
+    <li><a href="#s10">详细模式的四个页签</a></li>
+    <li><a href="#s11">简易模式</a></li>
+    <li><a href="#s12">保存、打开与导出</a></li>
+    <li><a href="#s13">快捷键与常见问题</a></li>
+  </ol>
+</nav>
+
+<div class="updates">
+  <h2>v3.1 更新速览（15 项）</h2>
+  <ol>
+    <li>主题改为 39 个具体风格多选，可搜索、全选、清空，默认不限（<a href="#s3">第 3 章</a>）。</li>
+    <li>角标按来源细分：追 / 追2 / 和 / 文 / 动 / 恐 / 节拍 / 排版 / 空间 / 字PV / 抒情（<a href="#s4">第 4 章</a>）。</li>
+    <li>特效页重排：统一感与文字排列在上，细节开关分组，种子单独一行，所有控件都有悬停说明（<a href="#s10">第 10 章</a>）。</li>
+    <li>控件与角标都补充了悬停说明，鼠标停一下就知道作用（第 4、10 章）。</li>
+    <li>手法页在名称筛选旁新增「标签」多选筛选，菜单分「来源」与「效果标签」两组，来源直接复用角标（<a href="#s10">第 10 章</a>）。</li>
+    <li>标签菜单加滚动条与滚轮，可一直往下翻；底部「清空 / 关闭」固定可见。</li>
+    <li>标签先取并集，再与名称筛选取交集；分组显示命中数，无命中组自动收起（<a href="#s10">第 10 章</a>）。</li>
+    <li>简体中文导出页的两处 fps 改为「帧率」，日 / 英 / 繁仍显示 fps（<a href="#s10">第 10 章</a>）。</li>
+    <li>分段 chip 与行列表双向跳转：点 chip 切段并跳到段首，点段内行自动切段；在时间轴上点按播放头也会自动定位左栏（<a href="#s8">第 8 章</a>）。</li>
+    <li>分段条保留「全片」（曲全体基础设置），实际分段从「第1段」开始编号，段号不再错位（<a href="#s8">第 8 章</a>）。</li>
+    <li>编辑某段时，锁定计数与一键上锁只作用于该段，按钮显示「本段上锁 / 解锁」；全片时显示「全片上锁 / 解锁」（<a href="#s6">第 6 章</a>）。</li>
+    <li>风格、随机一版、随机编排三个按钮收进同一行，行与镜头控制区更紧凑；播放条缩成一行（<a href="#s5">第 5 章</a>）。</li>
+    <li>中间底栏为镜头信息预留两行高度，切换镜头时不再上下跳动（<a href="#s9">第 9 章</a>）。</li>
+    <li>「行与镜头」控制区吸顶，左侧滚到哪都能操作；点按面板打开时自动让出高度（第 2、9 章）。</li>
+    <li>时间轴与分镜信息上移，三栏宽度、预览与轨道高度都可拖拽，左右栏可折叠，双击复位（<a href="#s2">第 2 章</a>）。</li>
+  </ol>
+</div>
+
+<h2 id="s1">1. 三分钟做出第一版</h2>
+<p>JIZURA 的流程很短：放入歌词和音乐，随机一版，再导出。第一次打开时右下角可能出现新手导览，点「跳过」即可。</p>
+<ol class="steps">
+  <li>在左栏「歌词」里粘贴歌词，或点「读取 LRC / SRT」导入文件。</li>
+  <li>在「音乐与时间」里点「载入音乐」，选择歌曲文件；载入后会自动按节拍对齐分镜。</li>
+  <li>在左栏「行与镜头」标题下点 <span class="ui">随机一版</span>（或按 <kbd>R</kbd>）。</li>
+  <li>在弹出的确认框里再点「随机一版」。想先看看会改什么，读一下正文再决定。</li>
+  <li>满意后到右侧「导出」页签，点「导出 MP4」生成视频。</li>
+</ol>
+<div class="tip">
+  <p><span class="label">位置变了</span>　本版把三个入口移到了「行与镜头」标题下方，并按手绘样式压成紧凑的一行：风格多选 → <span class="ui">随机一版</span> → <span class="ui">随机编排</span>。下一行接着是分段条与锁定按钮，不再各占一行。中间的播放条只保留播放、进度、循环、音量与历史方案，也缩成了一行（图 1、图 2）。</p>
+</div>
+<div class="imgrow">
+  <figure>
+    <img src="assets/02-transport.png" alt="单行播放控制条：播放、时间码、进度、循环、音量、上一个/下一个">
+    <figcaption>图 1 ｜ 单行播放条：播放、时间码、进度、循环、音量、历史方案（◀ ▶）。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/03-rollbar.png" alt="行与镜头标题下的随机编排、风格多选与随机一版">
+    <figcaption>图 2 ｜ 行与镜头标题下：风格多选、随机一版、随机编排排在同一行，下面一行是全片上锁计。</figcaption>
+  </figure>
+</div>
+
+<h2 id="s2">2. 界面总览与三栏布局 <span class="new">本版重排</span></h2>
+<p>编辑界面从左到右分成三栏：左边是歌词与行列表，中间是预览、播放条和时间轴，右边是风格与导出。最上面一行是工程级的按钮。</p>
+<figure>
+  <img src="assets/01-overview.png" alt="JIZURA 编辑界面总览：左栏歌词与行列表，中间预览与单行播放条，右侧风格页签">
+  <figcaption>图 3 ｜ 整体界面。顶部从左到右：曲名、艺人、简易／详细切换、语言、打开、保存、导出到 AE、初始化、使用说明。</figcaption>
+</figure>
+
+<h3>2.1 三栏各自负责什么</h3>
+<table>
+  <tr><th>区域</th><th>主要内容</th><th>常见用途</th></tr>
+  <tr>
+    <td>左栏</td>
+    <td>歌词输入、读取 LRC / SRT；音乐与时间；行与镜头列表及其控制区</td>
+    <td>改歌词、对齐时间、逐行调整切点与分镜、锁定某一行</td>
+  </tr>
+  <tr>
+    <td>中栏</td>
+    <td>预览画面、单行播放条、时间轴、分镜信息条、底部镜头选择器</td>
+    <td>看效果、拖行尾、右键插分段、单独换某个镜头的布局</td>
+  </tr>
+  <tr>
+    <td>右栏</td>
+    <td>简易模式：随机一版 + 只换这一项；详细模式：风格／特效／手法／导出四个页签</td>
+    <td>定整体风格、调特效强度、筛选手法、导出视频</td>
+  </tr>
+</table>
+
+<h3>2.2 三栏、预览与轨道都能拖 <span class="new">本版新增</span></h3>
+<p>三栏之间各有一条可拖拽的分隔条，鼠标移上去会变成左右箭头。默认宽度（1500 像素窗口）约为：左栏 280、中间约 60%（约 888）、右栏 320。</p>
+<table>
+  <tr><th>可拖动的位置</th><th>范围</th><th>复位方式</th></tr>
+  <tr><td>左栏与中栏之间</td><td>左栏 270–420 像素</td><td rowspan="4">双击分隔条恢复默认；左右栏也可以点预览两侧的 ◀ / ▶ 折叠与展开</td></tr>
+  <tr><td>中栏与右栏之间</td><td>右栏 280–460 像素</td></tr>
+  <tr><td>预览与时间轴之间</td><td>预览最小 180 像素，轨道最小 140 像素</td></tr>
+  <tr><td>中栏本身</td><td>最小 480 像素</td></tr>
+</table>
+<p>布局会保存在浏览器的 <code>jizura.layout.v1</code> 里，下次打开还是你调好的样子。窗口宽度不超过 1180 像素时，以及手机版界面下，拖拽与折叠会自动关闭，避免窄屏被挤坏。</p>
+<figure>
+  <img src="assets/05-collapsed.png" alt="折叠左栏后的界面，预览左侧保留展开按钮">
+  <figcaption>图 4 ｜ 折叠左栏后的样子：预览左侧保留一个展开按钮，需要时再点开。</figcaption>
+</figure>
+
+<h3>2.3 「行与镜头」控制区吸顶</h3>
+<p>歌词很多时，左侧会滚得很长。本版把「行与镜头」标题、随机按钮、风格多选和锁定条做成吸顶：往下滚到任意位置，这些控件仍停在左栏顶部，不用再滚回最上面。</p>
+<figure>
+  <img src="assets/04-left-sticky.png" alt="左栏向下滚动后，行与镜头控制区仍固定在顶部">
+  <figcaption>图 5 ｜ 左栏向下滚动后，行与镜头控制区仍固定在顶部，行列表从它下面滚过。</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">点按面板</span>　从某一行打开「点按对齐」面板时，控制区会自动让出面板高度（用 CSS 变量 <code>--jz-tap-h</code> 控制），不会挡住点按按钮。</p>
+</div>
+
+<h3>2.4 预览、时间轴与分镜信息</h3>
+<p>本版把时间轴和分镜信息条整体上移，填掉了原来的空白，预览画面不再被压缩。拖动预览与轨道之间的分隔条，可以按需要把高度分给画面或轨道。</p>
+
+<h2 id="s3">3. 主题：39 个具体风格多选 <span class="new">本版重做</span></h2>
+<p>以前主题是按「文字PV / 动态 / 和风」这种大集合来选。本版改成 39 个具体风格，可以多选，也可以完全不管。</p>
+
+<h3>3.1 在哪里选</h3>
+<ul>
+  <li>左栏「行与镜头」标题下的 <span class="ui">风格：不限</span> 按钮（图 2）。</li>
+  <li>简易模式右栏的「主题」一行。</li>
+</ul>
+
+<h3>3.2 菜单里有什么</h3>
+<figure>
+  <img src="assets/06-theme-menu.png" alt="39 个风格多选菜单：搜索框、全选、清空、已选计数与分组列表">
+  <figcaption>图 6 ｜ 风格菜单：顶部是搜索框与「全选 / 清空」，右上角显示「已选 n / 39」，下面按四组列出具体风格。</figcaption>
+</figure>
+<table>
+  <tr><th>分组</th><th>内容</th></tr>
+  <tr><td>初版</td><td>最初公开版的风格，如「黑白灰差」「深红信号」「波普洋红」「纸与墨」「暗色 HUD」「薄荷终端」等</td></tr>
+  <tr><td>恐怖</td><td>恐怖方向的风格</td></tr>
+  <tr><td>新增（追加分）</td><td>首个公开版之后追加的风格</td></tr>
+  <tr><td>各家综合</td><td>取自其他派生版本的风格（节拍 / 排版 / 空间 / 字PV / 抒情）</td></tr>
+</table>
+
+<h3>3.3 选择规则</h3>
+<ul>
+  <li><strong>一个都不选</strong>：按钮显示「风格：不限」，随机时在全部风格里抽。</li>
+  <li><strong>只选一个</strong>：随机只会落到这个风格上。</li>
+  <li><strong>选多个</strong>：在这些风格里做有放回的随机，每次可能重复同一个。</li>
+  <li>选中风格后，按钮会变成「风格：已选 n 个」，并自动打开这个风格需要的来源开关（追加分、和风、各家综合等）；只自动打开，不会自动关闭你原来开着的项。</li>
+  <li>正在编辑第 N 段时，选择结果只写入这一段的设置，切回「全片」不受影响。</li>
+</ul>
+<figure>
+  <img src="assets/07-theme-selected.png" alt="风格菜单中勾选两个风格后，右上角显示已选 2 / 39">
+  <figcaption>图 7 ｜ 勾选后右上角计数变为「2 / 39」，菜单不会自动关闭，可以继续多选。</figcaption>
+</figure>
+
+<h2 id="s4">4. 角标：一眼看出部件来源 <span class="new">本版新增</span></h2>
+<p>手法页和风格卡片上的小角标，本版按来源做了细分。同一个部件可能带多个角标，鼠标停在角标上会显示它的完整含义。</p>
+<table>
+  <tr><th>角标</th><th>含义</th></tr>
+  <tr><td>追</td><td>最初公开版之后追加的部件</td></tr>
+  <tr><td>追2</td><td>追加分 2：v0.12 新增的部件</td></tr>
+  <tr><td>和</td><td>和风演出与意匠（灯笼、障子、扇、家纹等）</td></tr>
+  <tr><td>文</td><td>文字PV 系：线、数字、字组本身构成的画面</td></tr>
+  <tr><td>动</td><td>动态系（キネティック）：语块跳动、积叠等</td></tr>
+  <tr><td>恐</td><td>恐怖系部件</td></tr>
+  <tr><td>节拍</td><td>节拍系：文字踩在拍点上</td></tr>
+  <tr><td>排版</td><td>排版系：版式与大小对比</td></tr>
+  <tr><td>空间</td><td>空间系：景深、旋转、立体</td></tr>
+  <tr><td>字PV</td><td>文字PV系：文字本身就是画面</td></tr>
+  <tr><td>抒情</td><td>抒情系：缓慢柔和的动作</td></tr>
+</table>
+<figure>
+  <img src="assets/11-tech-badges.png" alt="手法页背景组展开后，每个部件右侧显示来源角标">
+  <figcaption>图 8 ｜ 手法页展开「背景」组：每个部件名右侧的小角标表示来源，悬停可看说明。</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">各家综合总开关</span>　「各家综合」的角标（节拍 / 排版 / 空间 / 字PV / 抒情）依然受手法页与简易模式里的「各家综合的演出也使用」总开关控制；关掉后随机不会选到它们，但逐行手动指定仍可用。</p>
+</div>
+
+<h2 id="s5">5. 随机系统与种子</h2>
+<p>本版把随机入口统一放到了「行与镜头」标题下，并给整套随机加了确认，避免误触打乱已经调好的设置。三个入口和风格多选在同一行，从左到右是「风格：不限 → 随机一版 → 随机编排」；锁定按钮在下一行，和分段 chip 共用一行。</p>
+
+<h3>5.1 三个整套随机入口</h3>
+<table>
+  <tr><th>按钮</th><th>作用范围</th><th>会改什么</th><th>弹确认</th></tr>
+  <tr><td><span class="ui">随机一版</span></td><td>全片或当前编辑段</td><td>风格、氛围、特效、配色、字体、编排全部重抽</td><td>是</td></tr>
+  <tr><td><span class="ui">随机编排</span></td><td>全片或当前编辑段</td><td>只重抽布局与动作；风格、氛围、配色、字体、部件开关不变；已锁定的行保留</td><td>是</td></tr>
+  <tr><td>特效页的 <span class="ui">换种子</span></td><td>全片或当前编辑段</td><td>只换编排种子，重抽布局与动作</td><td>是</td></tr>
+</table>
+<figure>
+  <img src="assets/08-confirm-omakase.png" alt="随机一版确认弹窗，正文写明会重抽哪些内容以及锁定项是否保留">
+  <figcaption>图 9 ｜ 随机一版的确认框：正文写明作用于全片还是第 N 段、会改哪几类内容、锁定项是否保留。</figcaption>
+</figure>
+<p>点取消、按 <kbd>Esc</kbd>、或点弹窗外部，都不会改动任何数据；<kbd>R</kbd> 快捷键走同一个入口。</p>
+
+<h3>5.2 局部重抽：一行、一个镜头</h3>
+<ul>
+  <li>左栏每行末尾的 🎲：只重抽这一行。播放头停在这一行时，也可以直接按 <kbd>D</kbd>。</li>
+  <li>底部镜头选择器右侧的 <span class="ui">重抽这个分镜</span>：只换当前镜头的布局与动作。</li>
+  <li><span class="ui">随机这个分镜</span>：把这个镜头的整套外观（布局、入场、退场、装饰等）随机化。</li>
+</ul>
+<p>局部重抽不会动其他行，也不会改全局风格与配色；重抽过的行会自动加锁（见下一章）。</p>
+
+<h3>5.3 简易模式里的「只换这一项」</h3>
+<p>切到简易模式，右栏「这里只改这一项」有四个按钮：换风格、换配色、换氛围、换编排。它们不弹确认，点一下立即生效，适合已经大体满意、只想微调某一块的时候。</p>
+
+<h3>5.4 种子与「本段 / 继承全片」</h3>
+<p>种子是一串数字，决定布局与动作的抽选结果。相同的种子会生成相同的编排，方便复现某一版。种子输入框在详细模式 → 特效页，单独占一行。</p>
+<figure class="small">
+  <img src="assets/19-seed-inherit.png" alt="编辑某段时，种子旁显示继承全片徽标">
+  <figcaption>图 10 ｜ 编辑某段时，种子旁的灰色徽标显示「继承全片」；点「换种子」后会变为薄荷色的「本段」，表示这一段已有独立种子。</figcaption>
+</figure>
+<table>
+  <tr><th>操作</th><th>影响范围</th><th>种子变化</th></tr>
+  <tr><td>全片模式下点「换种子」</td><td>全片</td><td>改全片种子</td></tr>
+  <tr><td>编辑某段时点「换种子」</td><td>只有这一段</td><td>给该段写入独立种子，徽标变为「本段」</td></tr>
+  <tr><td>点「随机编排」</td><td>全片或当前段</td><td>只改对应范围的种子</td></tr>
+  <tr><td>手动改输入框里的数字</td><td>当前编辑范围</td><td>直接写入全片或该段的种子</td></tr>
+</table>
+
+<h2 id="s6">6. 锁定与保护：全片 / 本段 <span class="new">本版调整</span></h2>
+<p>左栏每一行末尾都有一个锁图标。锁上的行不会被「随机一版」「随机编排」「换种子」改动，行内切点、分镜与布局都会保留。</p>
+
+<h3>6.1 全片模式的计数</h3>
+<figure class="small">
+  <img src="assets/09-lock-bar.png" alt="全片模式下的全片上锁按钮，显示 0/4">
+  <figcaption>图 11 ｜ 全片模式：按钮显示 <span class="ui">全片上锁 0/4</span>，斜杠后是全片总行数，前面是已锁行数。</figcaption>
+</figure>
+<ul>
+  <li>还有未锁的行时，按钮显示「全片上锁 n/N」，点一下把全片所有行锁上。</li>
+  <li>全部已锁时，按钮变为「全片解锁 N/N」。</li>
+  <li>按钮要挤进分段 chip 那一行，所以文案做了缩短；「作用于哪些行、自动锁会怎样」写在悬停说明里，鼠标停一下即可确认。</li>
+  <li>如果其中有「手动编辑后自动锁」的行，点解锁会先弹一个 5 秒倒计时确认框，默认<strong>保留自动锁</strong>，只解除手动锁的行。倒计时结束、按 <kbd>Esc</kbd>、点弹窗外部都按「保留自动锁」处理。</li>
+</ul>
+
+<h3>6.2 编辑某段时只作用于该段 <span class="new">本版新增</span></h3>
+<p>点分段条进入「第 N 段」后，锁按钮会变成 <span class="ui">本段上锁 n/m</span>，计数只统计这一段的行；点它也只锁/解锁这一段，不会动其他段。切回「全片」后，按钮恢复为「全片上锁 n/N」。</p>
+<figure class="small">
+  <img src="assets/18-lock-section.png" alt="编辑第1段时的锁定按钮，显示本段上锁 0/1">
+  <figcaption>图 12 ｜ 编辑「第1段」时，按钮显示 <span class="ui">本段上锁 0/1</span>，只作用于这一段的 1 行。</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">为什么随机之后画面没变化</span>　先看左栏顶部计数。整片都锁着时，随机只会改全局风格与配色，行内布局和动作都不会动。</p>
+</div>
+
+<h2 id="s7">7. 撤销、历史与自动保存</h2>
+<p>撤销记录的是整份工程快照，不只是某一个按钮对应的值。风格、氛围、种子、逐行覆盖、锁定状态、分段、栏宽布局都会一起还原。</p>
+<figure>
+  <img src="assets/23-undo-bar.png" alt="时间轴右上角的撤销、缩放减号、缩放滑杆、加号与全曲按钮">
+  <figcaption>图 13 ｜ 时间轴右上角的 <span class="ui">撤销</span>。快捷键 <kbd>Ctrl</kbd>+<kbd>Z</kbd>；重做是 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> 或 <kbd>Ctrl</kbd>+<kbd>Y</kbd>。</figcaption>
+</figure>
+<h3>7.1 一次操作就是一步</h3>
+<ul>
+  <li>点一次「随机一版」并确认，只产生一个撤销节点；按一次撤销就整次回退。</li>
+  <li>连续随机 3 次就是 3 步，可以一步步退回每一版。</li>
+  <li>手动改某行、点行骰子、改切点、插删分段，也各算一步；拖动滑杆会合并成一步。</li>
+  <li>撤销采用操作树：中途改别的操作会形成分支，但仍可一路退回。</li>
+</ul>
+<h3>7.2 历史方案（◀ ▶）</h3>
+<p>播放条上的「◀ 上一个 / 下一个 ▶」在历史方案之间前后翻，适合对比几个随机结果。撤销按操作顺序回退，历史按钮按「方案快照」跳转。</p>
+<h3>7.3 自动保存</h3>
+<p>停止操作约 0.7 秒后自动保存本地草稿，刷新不丢。自动保存不占用撤销历史；撤销最多 200 步，刷新或打开另一个工程会清空。</p>
+
+<h2 id="s8">8. 分段编辑：只改一部分 <span class="new">本版增强</span></h2>
+<p>默认整首歌是一段（「全片」）。插入分段标后，可以把全片切成若干段，每段单独设置风格、氛围、配色、字体、特效、部件开关、统一感、文字排列、中央留空，以及自己的编排种子。</p>
+
+<h3>8.1 插入分段</h3>
+<ol class="steps">
+  <li>在时间轴上找到想分段的位置，点右键。</li>
+  <li>在菜单里点「在第 N 行插入分段」。分段会吸附到最近的行首，不会切在句子中间。</li>
+  <li>插入后，左栏行列表出现一条绿色分隔条，时间轴上出现薄荷色虚线与段号旗标。</li>
+</ol>
+<figure>
+  <img src="assets/14-context-menu.png" alt="时间轴右键菜单：在第 3 行插入分段、跳到分镜开头、重抽这个分镜">
+  <figcaption>图 14 ｜ 时间轴右键菜单。右键位置在某个分镜上时，还会出现「跳到分镜 #NN 开头」和「重抽这个分镜」。</figcaption>
+</figure>
+
+<h3>8.2 分段条与分隔条</h3>
+<p>分段条从左到右固定是「全片 → 第1段 → 第2段 …」。<strong>「全片」不是第 1 段</strong>：它是整首歌的基础设置，也覆盖第 1 段之前的部分（前奏、空白）；插入的第一个分段才叫「第1段」。因此即使只切了一段，也随时能回到「全片」改整体，两者不会互相顶掉。分段条右侧同一行就是锁定按钮，不再单独占一行。</p>
+<figure class="small">
+  <img src="assets/15-section-bar.png" alt="左栏分段切换条：全片、第1段、第2段，右侧是本段上锁按钮">
+  <figcaption>图 15 ｜ 分段条：「全片」编辑整体，「第1段 / 第2段」编辑各段，当前目标高亮；右侧同一行显示「本段上锁」。</figcaption>
+</figure>
+<div class="imgrow">
+  <figure>
+    <img src="assets/16-line-list-sections.png" alt="行列表中的分段分隔条，标着第1段、第3行起、编辑此段">
+    <figcaption>图 16 ｜ 行列表分隔条：段名（第1段）、起始行（第3行起）、「编辑此段」。点分隔条任意位置也能进入该段。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/22-timeline-sections.png" alt="时间轴上的分段虚线与第1段、第2段旗标">
+    <figcaption>图 17 ｜ 时间轴上的分段标记：薄荷色虚线 + 段号旗标（第1段、第2段）。</figcaption>
+  </figure>
+</div>
+
+<h3>8.3 chip 与行列表双向跳转 <span class="new">本版新增</span></h3>
+<ul>
+  <li><strong>点分段 chip</strong>：切换编辑目标到该段，行列表自动滚到该段的分隔条，播放头跳到段首，可以直接看这一段的画面。</li>
+  <li><strong>点段内的某一行</strong>：自动把编辑目标切到该段并同步高亮；行列表不会重建，滚动位置也不会跳。</li>
+  <li><strong>点时间轴或拖动播放头</strong>：左栏会自动切到播放头所在的段，滚动到对应行并短暂高亮约 1.2 秒，不用再手动翻找。也就是左→中、中→左双向都能走通。</li>
+</ul>
+<figure>
+  <img src="assets/17-section-editing.png" alt="编辑第1段时的左栏：分段条高亮第1段，行列表在段首显示分隔条">
+  <figcaption>图 18 ｜ 正在编辑「第1段」：分段条高亮，锁定按钮变为「本段上锁 0/1」，此时换风格、改特效都只作用于这一段。</figcaption>
+</figure>
+
+<h3>8.4 编辑或删除分段</h3>
+<p>在时间轴上、属于某一段的位置点右键，菜单里会多出「编辑第 N 段」和「删除第 N 段的分段标…」。</p>
+<figure class="small">
+  <img src="assets/20-context-menu-section.png" alt="段内右键菜单：编辑第 2 段、删除第 2 段的分段标、在第 4 行插入分段">
+  <figcaption>图 19 ｜ 段内右键菜单。删除项是红字，鼠标悬浮时才变红底，避免误点。</figcaption>
+</figure>
+<p>删除分段标<strong>不会删除歌词或分镜</strong>，只是去掉分段标、让前后两段合并。合并后用哪一段的风格，由弹窗里的四个按钮决定。</p>
+<figure>
+  <img src="assets/21-delete-modal.png" alt="删除分段标弹窗：保留前段风格、保留后段风格、重新抽取风格、取消">
+  <figcaption>图 20 ｜ 删除分段标确认：标题写明「删除分段标？」，正文说明第 2 段将与前一段合并，歌词和分镜不会被删除。</figcaption>
+</figure>
+<table>
+  <tr><th>按钮</th><th>结果</th></tr>
+  <tr><td>保留前段风格</td><td>合并后的整段使用前一段的设置，后一段的覆盖被丢弃</td></tr>
+  <tr><td>保留后段风格</td><td>合并后的整段使用后一段的设置，前一段的覆盖被丢弃</td></tr>
+  <tr><td>重新抽取风格</td><td>对合并后的整段重新随机一版，不保留任何一段的旧设置</td></tr>
+  <tr><td>取消</td><td>什么都不做，分段标保留</td></tr>
+</table>
+<div class="note">
+  <p><span class="label">取消的三种方式</span>　不点任何按钮、按 <kbd>Esc</kbd>、点弹窗外部，都按「取消」处理。删除后按 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 可以恢复分段标和两段的设置。</p>
+</div>
+
+<h2 id="s9">9. 行、镜头与时间轴</h2>
+<h3>9.1 左栏每一行能做什么</h3>
+<table>
+  <tr><th>控件</th><th>作用</th></tr>
+  <tr><td>行首时间（如 0.40、1.06）</td><td>该分镜的开始时间，可直接改；拖动时间轴上的行尾也能改</td></tr>
+  <tr><td>布局下拉框</td><td>该分镜的布局（如「大字夹排」「超出画面」「单字强调」）</td></tr>
+  <tr><td>＋ / 垃圾桶</td><td>给这一行增加或删除一个分镜</td></tr>
+  <tr><td>分镜数 / 布局</td><td>这一行默认切几个分镜、布局怎么分配；「自动（3）」里的数字是实际分镜数</td></tr>
+  <tr><td>铅笔</td><td>直接改这一行的歌词文字</td></tr>
+  <tr><td>点按图标</td><td>从这一行开始，跟着音乐手动点按对齐（见 9.4）</td></tr>
+  <tr><td>🎲</td><td>只重抽这一行（<kbd>D</kbd>）</td></tr>
+  <tr><td>锁</td><td>锁定这一行，随机时不动（<kbd>L</kbd>）</td></tr>
+</table>
+
+<h3>9.2 拖动行尾与间奏</h3>
+<ul>
+  <li>时间轴顶部的小三角是行分隔标，拖动它可以调整这一行的时长。拖动过程中不改歌词，松手后才检查空隙。</li>
+  <li>两行之间出现较长空白时，会自动补一条间奏，长度正好覆盖空白（例如 <code>[间奏 29.60]</code>）。</li>
+  <li>一次拖动最多补一条，不会因为拖动过程而连续插入多条。</li>
+  <li>想让间奏固定几秒，可以直接在歌词里写 <code>[间奏 8]</code>。</li>
+</ul>
+
+<h3>9.3 底部镜头选择器</h3>
+<p>点时间轴上的任意分镜，预览下方会出现这一镜的信息条与镜头选择器：左边是布局、入场、退场、保持、装饰等类别，右边是候选手法。这里的改动只影响当前镜头，并会自动锁定该行。信息条固定预留两行高度（约 58 像素），切换镜头、候选卡片多少变化时不再上下跳动，预览区也不会被压缩。</p>
+
+<h3>9.4 跟着音乐点按对齐</h3>
+<figure>
+  <img src="assets/28-tap-panel.png" alt="逐行点按同步面板，包含开始点按、回退、切换分镜等按钮">
+  <figcaption>图 21 ｜ 点某行的点按图标后出现的面板：播放中按 <kbd>Space</kbd> 记一次分镜，<kbd>Tab</kbd> 切换分镜，<kbd>Backspace</kbd> 回退。面板打开时，吸顶控制区会自动让出高度。</figcaption>
+</figure>
+
+<h2 id="s10">10. 详细模式的四个页签</h2>
+<h3>10.1 风格</h3>
+<figure>
+  <img src="assets/24-style-tab.png" alt="风格页签：风格卡片网格、字体、配色等设置">
+  <figcaption>图 22 ｜ 风格页：上方是风格卡片（同样带来源角标），下方是字体、配色等细项。选中卡片会立即套用，并关闭自定义配色。</figcaption>
+</figure>
+
+<h3>10.2 特效 <span class="new">本版重排</span></h3>
+<p>特效页自上而下分成几块：最上面是统一感与文字排列两个总开关（「文字排列」会统一控制字距、助词、英文与提前量等整列行为）；中间是动态强度、故障效果、色彩错位、装饰量、分镜密度、质感、背景切换等滑杆；再往下是隐藏装饰数字、隐藏装饰时刻、闪光；然后是抽帧与 HUD；种子单独占最后一行。</p>
+<figure>
+  <img src="assets/10-fx-tab.png" alt="特效页：统一感与文字排列、滑杆组、隐藏装饰数字/时刻、闪光、抽帧、HUD、种子">
+  <figcaption>图 23 ｜ 特效页的新顺序。每个滑杆、开关、下拉都有悬停说明，滑杆还会显示当前值对应的具体含义（如分镜密度约多少秒一个分镜）。</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">锁</span>　每个滑杆右侧有锁，锁住的参数不会被随机改动。种子旁的「换种子」只换编排，不动风格与配色。</p>
+</div>
+
+<h3>10.3 手法与标签筛选 <span class="new">本版新增</span></h3>
+<p>手法页顶部仍是名称筛选框，本版在它右边新增 <span class="ui">标签筛选</span> 按钮。点开后是一个多选菜单，分两组：上面「来源」直接复用左侧风格选择器与角标的那套来源（追加分、追加分2、和风、恐怖系、文字PV系、动态系、节拍系、排版系、空间系、字PV系、抒情系），下面「效果标签」是图形、波普、杂志、感性、柔和、故障、恐怖等题材标签；每项右侧的数字是命中数量。</p>
+<p>菜单限高约 58vh 并常驻滚动条，可以用滚轮一直往下翻，不会像以前那样把新增标签挤到看不见；底部「清空 / 关闭」固定在菜单底部，不用滚到底。</p>
+<figure>
+  <img src="assets/12-tag-menu.png" alt="标签筛选菜单：上方来源组 11 项（追加分、追加分2、和风、恐怖系、文字PV系、动态系、节拍系、排版系、空间系、字PV系、抒情系），下方效果标签组">
+  <figcaption>图 24 ｜ 标签筛选菜单：上为「来源」（与角标同源，共 11 项，带角标与数量），下为「效果标签」；菜单可滚轮滚动，底部「清空 / 关闭」固定。</figcaption>
+</figure>
+<p>筛选规则：</p>
+<ul>
+  <li>多个标签之间取<strong>并集</strong>：命中任意一个标签就留下。来源标签与效果标签可以混选，规则相同。</li>
+  <li>标签结果再与名称筛选取<strong>交集</strong>：两边的条件要同时满足。</li>
+  <li>每个分组的标题会显示命中数（如「12/48」）；没有命中的分组自动收起，不用一个个翻。</li>
+  <li>标签筛选与名称筛选都不会改动开关状态，只是把看不见的部件暂时藏起来。</li>
+</ul>
+<figure>
+  <img src="assets/13-tech-filtered.png" alt="选择一个标签后，手法页只显示命中的分组与部件">
+  <figcaption>图 25 ｜ 选中一个标签后的手法页：只留下命中的分组，标题显示命中数。</figcaption>
+</figure>
+
+<h3>10.4 导出</h3>
+<figure>
+  <img src="assets/25-export-tab.png" alt="导出页：画面比例、分辨率、帧率、画质、背景、中央留空、导出范围与各类导出按钮">
+  <figcaption>图 26 ｜ 导出页：画面比例、分辨率、帧率、画质、背景（常规／绿幕／黑幕）、中央留空、是否含音乐、导出范围，以及「导出 MP4」等按钮。</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">帧率文案</span>　简体中文版的两处 fps 已改为「帧率」；日文、英文、繁体版仍显示 fps，这是有意保留的，方便对照原版文档。</p>
+</div>
+
+<h2 id="s11">11. 简易模式</h2>
+<p>简易模式把不常用的参数藏起来，只留随机一版、主题、部件开关、当前方案摘要和「只换这一项」。适合快速出片，或把工具交给不熟悉参数的人使用。</p>
+<figure>
+  <img src="assets/26-easy-panel.png" alt="简易模式右栏：随机一版、主题、上一个/下一个、部件开关、当前方案">
+  <figcaption>图 27 ｜ 简易模式：顶部是随机一版、主题、方案历史，下面是各类部件开关与当前方案摘要。继续向下滚动就是「只换这一项」。</figcaption>
+</figure>
+<figure class="small">
+  <img src="assets/27-easy-grid.png" alt="简易模式只换这一项：换风格、换配色、换氛围、换编排">
+  <figcaption>图 28 ｜ 只换这一项：换风格 / 换配色 / 换氛围 / 换编排。</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">建议</span>　先按「随机一版」找方向，再切到简易模式的「只换这一项」微调，最后去详细模式处理字体与导出。</p>
+</div>
+
+<h2 id="s12">12. 保存、打开与导出</h2>
+<h3>12.1 工程文件</h3>
+<ul>
+  <li><strong>保存</strong>：把歌词、音乐、全部设置、分段、逐行调整打包成一个 <code>.json</code> 工程文件。文件较大是正常的，里面含歌曲音频。</li>
+  <li><strong>打开</strong>：读取工程文件，替换当前工程；打开后撤销历史会清空。</li>
+  <li><strong>自动保存</strong>：本地草稿约 0.7 秒自动保存，刷新不丢；换电脑或清浏览器数据前，仍建议手动「保存」。</li>
+  <li><strong>初始化</strong>：清空歌词、歌曲、设置与历史，回到初始状态，不可撤销。</li>
+</ul>
+<h3>12.2 导出</h3>
+<p>常用的是「导出 MP4」。长曲或 1080p 以上如果浏览器内存不足，可以改用「MP4（大型视频用，直接保存为文件）」（Chrome / Edge）。需要后期合成时，用「透明 PNG 前景 / 后景（ZIP）」或绿幕／黑幕背景导出。</p>
+<div class="note">
+  <p><span class="label">字体说明</span>　编辑器界面使用系统默认字体（中文系统用微软雅黑／苹方，英文系统用 Segoe UI 等）。歌词本身的字体由风格预设和字体设置决定，两者互不影响。</p>
+</div>
+
+<h2 id="s13">13. 快捷键与常见问题</h2>
+<h3>13.1 快捷键</h3>
+<table>
+  <tr><th>按键</th><th>作用</th></tr>
+  <tr><td><kbd>Space</kbd></td><td>播放 / 暂停</td></tr>
+  <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>后退 / 前进一帧；按住 <kbd>Shift</kbd> 为 1 秒</td></tr>
+  <tr><td><kbd>R</kbd></td><td>随机一版（会弹确认）</td></tr>
+  <tr><td><kbd>D</kbd></td><td>重抽播放位置所在的行</td></tr>
+  <tr><td><kbd>L</kbd></td><td>锁定 / 解锁播放位置所在的行</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>撤销</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> 或 <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>重做</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>关闭弹窗 / 菜单；点按模式下结束点按</td></tr>
+</table>
+
+<h3>13.2 常见问题</h3>
+<h4>播放条上的「随机编排 / 随机一版」去哪了</h4>
+<p>移到了左栏「行与镜头」标题下方，三者压成同一行：「风格：不限 → 随机一版 → 随机编排」。播放条现在只保留播放、进度、循环、音量与历史方案。</p>
+<h4>「全片」和「第1段」有什么区别</h4>
+<p>「全片」是整首歌的基础设置，也覆盖第 1 段之前的前奏与空白；「第1段」是插入的第一个分段。分段从第1段开始编号，所以不会再出现「没有全片按钮」或「第一段被叫成第2段」的情况。改整体点「全片」，只改某一段点对应段名。</p>
+<h4>为什么导出页写「帧率」而不是 fps</h4>
+<p>简体中文版统一把 fps 译成「帧率」；日文、英文、繁体版仍是 fps。功能完全一样。</p>
+<h4>39 个风格太多，怎么快速找</h4>
+<p>在风格菜单顶部的搜索框输入名称关键词；也可以先「全选」再逐个取消，或直接「清空」回到不限。</p>
+<h4>「本段上锁」和「全片上锁」有什么区别</h4>
+<p>「全片上锁」统计并操作整首歌的所有行；进入某一段后按钮变为「本段上锁」，只统计和操作这一段的行。切回「全片」即恢复全片统计。</p>
+<h4>三栏拖拽、折叠没有反应</h4>
+<p>窗口宽度不超过 1180 像素、或处于手机版界面时，拖拽与折叠会自动关闭。把窗口放宽后即可使用；双击分隔条可以恢复默认宽度。</p>
+<h4>往下滚时看不到随机按钮</h4>
+<p>本版「行与镜头」控制区会吸顶，正常应始终停在左栏顶部。如果没看到，确认左侧滚动的是行列表而不是整个页面。</p>
+<h4>按了随机，画面几乎没变</h4>
+<p>看左栏顶部计数。整片都锁着时，随机只会改全局风格与配色，行内布局不会动。想放开某一行点该行的锁；想全部放开点「全片解锁」。</p>
+<h4>在时间轴上点一下，左栏会跟着跳吗</h4>
+<p>会。点时间轴或拖动播放头时，左栏自动切到播放头所在的段，滚到对应行并短暂高亮约 1.2 秒，和「点左栏行 → 时间轴定位」正好是双向的。</p>
+<h4>切换镜头时底部信息条会上下跳吗</h4>
+<p>不会。中间底栏已固定预留两行高度（约 58 像素），候选卡片数量变化只会在预留区域内换行，预览区高度保持稳定。</p>
+<h4>多次随机后想回到最开始</h4>
+<p>连续按 <kbd>Ctrl</kbd>+<kbd>Z</kbd>，每次退回一版；也可以用播放条上的「◀ 上一个」逐个回看。撤销上限是 200 步。</p>
+<h4>删除分段会不会删掉歌词</h4>
+<p>不会。删除的只是分段标，前后两段会合并；歌词与分镜都保留，合并后使用你选择的那一段风格。</p>
+<h4>段落的种子在哪里看</h4>
+<p>进入该段编辑后，打开详细模式 → 特效页，种子输入框旁会显示「本段」或「继承全片」。</p>
+<h4>角标太多看不懂</h4>
+<p>把鼠标停在角标上会显示完整说明；第 4 章也有完整对照表。角标只表示来源，不影响使用。</p>
+<h4>标签筛选和名称筛选会冲突吗</h4>
+<p>不会。多个标签先取并集，再与名称筛选取交集；两者可以同时使用，也可以只用一个。</p>
+<h4>标签里为什么多了「来源」一组</h4>
+<p>「来源」与左侧风格选择器、部件角标用的是同一套定义（追加分 / 和风 / 恐怖系 / 节拍系 / 排版系 / 空间系 / 字PV系 / 抒情系等，共 11 项），所以筛选结果和角标看到的来源一致。想看题材类标签，继续往下滚就是「效果标签」。</p>
+
+<footer style="margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)">
+  <p>JIZURA 使用说明书 · 作者 Zack-HaozhengLiu · 2026-12-11</p>
+  <p>本作品为非官方派生版，基于 hakoniwa 的 <a href="https://github.com/852wa/JIZURA">JIZURA</a> v0.13.0（MIT License）。软件按「现状」提供，不附带担保；输出物的歌词与音乐权利归各自权利人。</p>
+  <p><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio">GitHub 仓库</a>　·　<a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/index.md">完整研究文档</a>　·　<a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/LICENSE">许可证</a></p>
+</footer>
+
+</div>
+</body>
+</html>

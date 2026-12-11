@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIZURA 取扱説明書</title>
+<style>
+  :root{
+    --ink:#1f1d1a;
+    --muted:#6b665e;
+    --line:#e2ddd2;
+    --paper:#fbfaf7;
+    --panel:#ffffff;
+    --accent:#b07d12;
+    --mint:#1f8f5f;
+    --tip-bg:#fff8e7;
+    --note-bg:#f3f6f8;
+    --new-bg:#e8f6ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+    font-size:16px;line-height:1.85;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:52px 28px 90px}
+  header.hero{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700;margin:0 0 8px}
+  h1{font-size:34px;line-height:1.35;margin:0 0 12px}
+  .sub{font-size:15px;color:var(--muted);margin:0}
+  .meta{font-size:13px;color:var(--muted);margin-top:14px}
+  .langs{font-size:13px;color:var(--muted);margin-top:10px}
+  .langs a{color:var(--accent);text-decoration:none;margin:0 4px}
+  .langs a:first-child{margin-left:0}
+  .langs .cur{color:var(--ink);font-weight:700;margin:0 4px}
+  h2{font-size:24px;line-height:1.4;margin:58px 0 16px;padding-left:12px;border-left:5px solid var(--accent)}
+  h3{font-size:18px;line-height:1.5;margin:32px 0 10px}
+  h4{font-size:16px;margin:22px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:6px 0}
+  strong{font-weight:700}
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 24px;margin:28px 0 8px}
+  nav.toc h2{font-size:16px;margin:0 0 8px;border:0;padding:0}
+  nav.toc ol{margin:0;padding-left:20px;font-size:15px}
+  nav.toc li{margin:3px 0}
+  figure{margin:26px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px}
+  figure img{display:block;width:100%;height:auto;border-radius:3px}
+  figure.small img{max-width:560px;margin:0 auto}
+  figcaption{font-size:13px;line-height:1.7;color:var(--muted);margin-top:9px;text-align:center}
+  table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+  th{background:#f3efe5;font-weight:700;white-space:nowrap}
+  td ul{margin:2px 0;padding-left:18px}
+  .tip,.note{border-left:4px solid var(--accent);background:var(--tip-bg);padding:12px 16px;margin:18px 0;border-radius:0 4px 4px 0}
+  .note{border-left-color:#7e93a5;background:var(--note-bg)}
+  .tip p,.note p{margin:4px 0}
+  .label{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+  .new{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;background:var(--new-bg);color:var(--mint);font-size:12px;font-weight:700;vertical-align:2px;letter-spacing:.04em}
+  kbd{display:inline-block;padding:1px 6px;border:1px solid #cfc8ba;border-bottom-width:2px;border-radius:4px;background:#fff;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5;color:#3a352d}
+  code{font-family:Consolas,"Courier New",monospace;font-size:13.5px;background:#f3efe5;border-radius:3px;padding:1px 5px}
+  .steps{counter-reset:step;list-style:none;padding-left:0}
+  .steps>li{counter-increment:step;position:relative;padding-left:38px;margin:14px 0}
+  .steps>li::before{content:counter(step);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:700;text-align:center;line-height:26px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .imgrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  .imgrow figure{margin:0}
+  .ui{display:inline-block;padding:0 6px;border:1px solid #d8d1c3;border-bottom-width:2px;border-radius:4px;background:#fff;font-size:14px;font-weight:600;color:#4a4338;line-height:1.6}
+  .updates{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 24px;margin:18px 0 8px}
+  .updates h2{font-size:16px;margin:0 0 8px;border:0;padding:0}
+  .updates ol{font-size:14.5px;margin:0;padding-left:22px}
+  .updates a{color:var(--accent);text-decoration:none}
+  @media (max-width:700px){
+    .wrap{padding:32px 18px 60px}
+    h1{font-size:26px} h2{font-size:21px}
+    .two-col,.imgrow{grid-template-columns:1fr}
+    table{font-size:13.5px} th{white-space:normal}
+  }
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    figure{break-inside:avoid;page-break-inside:avoid}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">日 本 語 · 公 式 リ リ ー ス 版</p>
+  <h1>JIZURA 取扱説明書</h1>
+  <p class="sub">JIZURA ページエンジニアリング最適化版（JIZURA v0.13.0 ベース）</p>
+  <p class="meta">作者：Zack-HaozhengLiu　·　日付：2026-12-11</p>
+  <p class="langs">言語：<a href="manual-zh-hans.html">简体中文</a><a href="manual-zh-hant.html">繁體中文</a><a href="manual-en.html">English</a><span class="cur">日本語</span></p>
+</header>
+
+<p class="note" style="border-left-color:#7e93a5;background:var(--note-bg);padding:12px 16px;border-radius:0 4px 4px 0">
+  本説明書は簡体字中国語版を基準に翻訳したものです。画面の表記と多少異なる場合や、誤りを見つけた場合は
+  <a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/issues">Issues</a> でお知らせください。
+</p>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s1">3 分で最初の 1 本</a></li>
+    <li><a href="#s2">画面の全体像と 3 カラム</a></li>
+    <li><a href="#s3">テーマ：39 の具体的なスタイルを複数選択</a></li>
+    <li><a href="#s4">バッジ：部品の出どころが一目でわかる</a></li>
+    <li><a href="#s5">ランダムとシード</a></li>
+    <li><a href="#s6">ロック：全体 / この段</a></li>
+    <li><a href="#s7">元に戻す・履歴・自動保存</a></li>
+    <li><a href="#s8">段ごとの編集：一部分だけ変える</a></li>
+    <li><a href="#s9">行・カット・タイムライン</a></li>
+    <li><a href="#s10">詳細モードの 4 タブ</a></li>
+    <li><a href="#s11">かんたんモード</a></li>
+    <li><a href="#s12">保存・読み込み・書き出し</a></li>
+    <li><a href="#s13">ショートカットとよくある質問</a></li>
+  </ol>
+</nav>
+
+<div class="updates">
+  <h2>v3.1 の更新（15 項目）</h2>
+  <ol>
+    <li>テーマが 39 の具体的なスタイルからの複数選択に。検索・全選択・クリアができ、既定は指定なし（<a href="#s3">第 3 章</a>）。</li>
+    <li>バッジを出どころ別に細分化：追 / 追2 / 和 / 文 / 動 / 恐 / ビート / タイポ / スペース / 文字PV / バラード（<a href="#s4">第 4 章</a>）。</li>
+    <li>演出タブを再配置：統一感と文字組みを上に、細かなスイッチをまとめ、シードは単独の行に。全コントロールにマウス説明を追加（<a href="#s10">第 10 章</a>）。</li>
+    <li>コントロールとバッジにマウス説明を追加。少し止めるだけで役割がわかる（第 4・10 章）。</li>
+    <li>手法タブの名前絞り込みの隣に「タグ」の複数選択を追加。メニューは「出どころ」と「効果タグ」の 2 グループで、出どころはバッジと同じ分類（<a href="#s10">第 10 章</a>）。</li>
+    <li>タグメニューにスクロールバーとホイールを追加し、下までたどれる。下部の「クリア / 閉じる」は固定表示。</li>
+    <li>タグはまず和集合、そのあと名前の絞り込みと積集合。グループごとに該当数を表示し、該当なしのグループは自動でたたむ（<a href="#s10">第 10 章</a>）。</li>
+    <li>簡体字中国語版の書き出しページでは fps を 2 か所とも「帧率（フレームレート）」に。日本語・英語・繁体字版は fps のまま（<a href="#s10">第 10 章</a>）。</li>
+    <li>段チップと行リストが双方向に移動：チップを押すと段を切り替えて段頭へ、段内の行を押すと自動でその段へ。タイムラインで再生ヘッドを押すと左カラムも自動で移動（<a href="#s8">第 8 章</a>）。</li>
+    <li>段バーには「全体」（曲全体の基本設定）を残し、実際の段は「第1段」から番号を振るので、段番号がずれない（<a href="#s8">第 8 章</a>）。</li>
+    <li>段を編集中は、ロックの数え上げと一括ロックがその段だけに働き、ボタンは「この段をロック / 解除」。全体のときは「全体をロック / 解除」（<a href="#s6">第 6 章</a>）。</li>
+    <li>スタイル・おまかせ・シャッフルの 3 つを 1 行にまとめ、行とカットの操作部をよりコンパクトに。再生バーも 1 行に（<a href="#s5">第 5 章</a>）。</li>
+    <li>中央下のバーはカット情報用に 2 行分の高さを確保し、カットを切り替えても上下に動かない（<a href="#s9">第 9 章</a>）。</li>
+    <li>「行とカット」の操作部を上部に固定し、左をどこまでスクロールしても操作できる。タップパネルを開くと自動で高さを譲る（第 2・9 章）。</li>
+    <li>タイムラインとカット情報を上へ移動。3 カラムの幅、プレビューとトラックの高さをドラッグでき、左右カラムは折りたたみ、ダブルクリックで既定に戻る（<a href="#s2">第 2 章</a>）。</li>
+  </ol>
+</div>
+
+<h2 id="s1">1. 3 分で最初の 1 本</h2>
+<p>JIZURA の流れは短いです。歌詞と曲を入れ、おまかせを 1 回、そして書き出すだけ。初回は右下にツアーが出ることがあります。「スキップ」で閉じられます。</p>
+<ol class="steps">
+  <li>左カラムの「歌詞」に歌詞を貼り付けるか、「LRC / SRT を読み込む」でファイルを取り込みます。</li>
+  <li>「曲と時間」で「曲を読み込む」を押し、曲のファイルを選びます。読み込むと拍に合わせてカットが揃います。</li>
+  <li>左カラムの「行とカット」見出しの下にある <span class="ui">おまかせ</span> を押します（<kbd>R</kbd> キーでも可）。</li>
+  <li>確認ダイアログでもう一度「おまかせ」を押します。何が変わるか先に知りたいときは本文を読んでから決めます。</li>
+  <li>納得したら右側の「書き出し」タブで「MP4 を書き出す」を押します。</li>
+</ol>
+<div class="tip">
+  <p><span class="label">場所が変わりました</span>　この版では 3 つの入口を「行とカット」見出しの下へ移し、手描き風のまま 1 行に詰めました。スタイルの複数選択 → <span class="ui">おまかせ</span> → <span class="ui">シャッフル</span> の順です。その下の行に段バーとロックボタンが続き、それぞれが 1 行を占めることはなくなりました。中央の再生バーも、再生・進行・ループ・音量・履歴だけを残して 1 行になっています（図 1・図 2）。</p>
+</div>
+<div class="imgrow">
+  <figure>
+    <img src="assets/ja/02-transport.png" alt="1 行の再生バー：再生、タイムコード、進行、ループ、音量、前後">
+    <figcaption>図 1 ｜ 1 行の再生バー：再生、タイムコード、進行、ループ、音量、履歴（◀ ▶）。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/ja/03-rollbar.png" alt="行とカット見出しの下のシャッフル、スタイル複数選択、おまかせ">
+    <figcaption>図 2 ｜ 行とカット見出しの下：スタイル複数選択・おまかせ・シャッフルが同じ行に並び、その下の行が全体ロックの件数です。</figcaption>
+  </figure>
+</div>
+
+<h2 id="s2">2. 画面の全体像と 3 カラム <span class="new">再配置</span></h2>
+<p>編集画面は左から 3 つのカラムに分かれます。左が歌詞と行リスト、中央がプレビュー・再生バー・タイムライン、右がスタイルと書き出しです。最上部の行はプロジェクト全体のボタンです。</p>
+<figure>
+  <img src="assets/ja/01-overview.png" alt="JIZURA 編集画面の全体像：左に歌詞と行リスト、中央にプレビューと 1 行の再生バー、右にスタイルタブ">
+  <figcaption>図 3 ｜ 画面全体。上部左から：曲名、アーティスト、かんたん／詳細の切り替え、言語、読み込み、保存、AE 用に書き出し、初期化、使い方。</figcaption>
+</figure>
+
+<h3>2.1 3 カラムの役割</h3>
+<table>
+  <tr><th>領域</th><th>主な内容</th><th>よく使う用途</th></tr>
+  <tr>
+    <td>左カラム</td>
+    <td>歌詞の入力、LRC / SRT の読み込み、曲と時間、行とカットのリストと操作部</td>
+    <td>歌詞の修正、時間合わせ、行ごとの切れ目とカットの調整、行のロック</td>
+  </tr>
+  <tr>
+    <td>中央カラム</td>
+    <td>プレビュー、1 行の再生バー、タイムライン、カット情報バー、下部のカット選択</td>
+    <td>仕上がりの確認、行末のドラッグ、右クリックで段を挿入、1 カットだけ差し替え</td>
+  </tr>
+  <tr>
+    <td>右カラム</td>
+    <td>かんたんモード：おまかせ＋ここだけ変更／詳細モード：スタイル・演出・手法・書き出しの 4 タブ</td>
+    <td>全体のスタイル決定、演出の強さ、手法の絞り込み、動画の書き出し</td>
+  </tr>
+</table>
+
+<h3>2.2 3 カラム・プレビュー・トラックはドラッグ可能 <span class="new">新規</span></h3>
+<p>カラムの間にはドラッグできる仕切りがあり、マウスを乗せると左右の矢印になります。既定の幅（1500 ピクセルのウィンドウ）はおよそ、左 280、中央 60%（約 888）、右 320 です。</p>
+<table>
+  <tr><th>ドラッグできる位置</th><th>範囲</th><th>戻し方</th></tr>
+  <tr><td>左と中央の間</td><td>左カラム 270–420 ピクセル</td><td rowspan="4">仕切りをダブルクリックで既定に戻る。プレビュー両側の ◀ / ▶ で左右カラムを折りたたみ・展開も可能</td></tr>
+  <tr><td>中央と右の間</td><td>右カラム 280–460 ピクセル</td></tr>
+  <tr><td>プレビューとタイムラインの間</td><td>プレビュー最小 180 ピクセル、トラック最小 140 ピクセル</td></tr>
+  <tr><td>中央カラム自体</td><td>最小 480 ピクセル</td></tr>
+</table>
+<p>レイアウトはブラウザの <code>jizura.layout.v1</code> に保存され、次に開いたときも調整したままです。ウィンドウ幅が 1180 ピクセル以下のときと、スマートフォン向け画面では、狭い画面が崩れないようドラッグと折りたたみは自動で無効になります。</p>
+<figure>
+  <img src="assets/ja/05-collapsed.png" alt="左カラムを折りたたんだ画面。プレビュー左側に展開ボタンが残る">
+  <figcaption>図 4 ｜ 左カラムを折りたたんだ状態。プレビュー左側に展開ボタンが残るので、必要なときに開けます。</figcaption>
+</figure>
+
+<h3>2.3 「行とカット」の操作部を上部に固定</h3>
+<p>歌詞が多いと左カラムは長くスクロールします。この版では見出し・ランダムボタン・スタイル複数選択・ロックバーを上部に固定したので、どこまでスクロールしても左カラムの上端に残り、いちいち上へ戻る必要がありません。</p>
+<figure>
+  <img src="assets/ja/04-left-sticky.png" alt="左カラムを下へスクロールしても行とカットの操作部が上端に固定される">
+  <figcaption>図 5 ｜ 左カラムを下へスクロールしても操作部は上端に固定され、行リストがその下を流れます。</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">タップパネル</span>　行から「タップで同期」パネルを開くと、操作部はパネルの高さを自動で譲ります（CSS 変数 <code>--jz-tap-h</code> で制御）。タップのボタンを隠しません。</p>
+</div>
+
+<h3>2.4 プレビュー・タイムライン・カット情報</h3>
+<p>この版ではタイムラインとカット情報バーをまとめて上へ移し、空いていた余白を埋めたので、プレビューが圧迫されなくなりました。プレビューとトラックの間の仕切りをドラッグすれば、高さを画面側とトラック側に好きなだけ配分できます。</p>
+
+<h2 id="s3">3. テーマ：39 の具体的なスタイルを複数選択 <span class="new">作り直し</span></h2>
+<p>以前のテーマは「文字PV / 動き / 和風」のような大きなまとまりで選ぶ形でした。この版では 39 の具体的なスタイルに変わり、複数選ぶことも、まったく指定しないこともできます。</p>
+
+<h3>3.1 どこで選ぶか</h3>
+<ul>
+  <li>左カラム「行とカット」見出しの下にある <span class="ui">スタイル：指定なし</span> ボタン（図 2）。</li>
+  <li>かんたんモード右カラムの「テーマ」の行。</li>
+</ul>
+
+<h3>3.2 メニューの中身</h3>
+<figure>
+  <img src="assets/ja/06-theme-menu.png" alt="39 スタイルの複数選択メニュー：検索欄、全選択、クリア、選択数とグループ別リスト">
+  <figcaption>図 6 ｜ スタイルメニュー：上部に検索欄と「全選択 / クリア」、右上に「選択 n / 39」、その下に 4 グループで具体的なスタイルが並びます。</figcaption>
+</figure>
+<table>
+  <tr><th>グループ</th><th>内容</th></tr>
+  <tr><td>初版</td><td>最初の公開版のスタイル（例：「モノクロ差分」「深紅の信号」「ポップマゼンタ」「紙と墨」「暗色 HUD」「ミント端末」など）</td></tr>
+  <tr><td>ホラー</td><td>ホラー寄りのスタイル</td></tr>
+  <tr><td>追加（追加分）</td><td>最初の公開版のあとに追加されたスタイル</td></tr>
+  <tr><td>各家綜合</td><td>他の派生版から取り込んだスタイル（ビート / タイポ / スペース / 文字PV / バラード）</td></tr>
+</table>
+
+<h3>3.3 選択のルール</h3>
+<ul>
+  <li><strong>1 つも選ばない</strong>：ボタンは「スタイル：指定なし」で、おまかせは全スタイルから抽選します。</li>
+  <li><strong>1 つだけ選ぶ</strong>：おまかせはそのスタイルにしか行きません。</li>
+  <li><strong>複数選ぶ</strong>：それらの中から重複ありで抽選するので、同じものが続くこともあります。</li>
+  <li>スタイルを選ぶとボタンは「スタイル：n 個選択」になり、そのスタイルに必要な出どころのスイッチ（追加分・和風・各家綜合など）が自動でオンになります。オンにするだけで、もともとオンだったものを勝手にオフにはしません。</li>
+  <li>第 N 段を編集中は、選択結果はその段の設定にだけ書き込まれ、「全体」に戻しても影響しません。</li>
+</ul>
+<figure>
+  <img src="assets/ja/07-theme-selected.png" alt="スタイルメニューで 2 つ選ぶと右上に選択 2 / 39 と表示">
+  <figcaption>図 7 ｜ チェックすると右上の数が「2 / 39」になり、メニューは閉じないので続けて選べます。</figcaption>
+</figure>
+
+<h2 id="s4">4. バッジ：部品の出どころが一目でわかる <span class="new">新規</span></h2>
+<p>手法タブとスタイルカードの小さなバッジを、この版では出どころ別に細分化しました。同じ部品に複数のバッジが付くこともあり、バッジにマウスを乗せると意味が全文で出ます。</p>
+<table>
+  <tr><th>バッジ</th><th>意味</th></tr>
+  <tr><td>追</td><td>最初の公開版のあとに追加された部品</td></tr>
+  <tr><td>追2</td><td>追加分 2：v0.12 で追加された部品</td></tr>
+  <tr><td>和</td><td>和風の演出と意匠（提灯・障子・扇・家紋など）</td></tr>
+  <tr><td>文</td><td>文字PV 系：線・数字・文字組みそのもので作る画面</td></tr>
+  <tr><td>動</td><td>キネティック系：語句の跳ねや積み重ね</td></tr>
+  <tr><td>恐</td><td>ホラー系の部品</td></tr>
+  <tr><td>ビート</td><td>ビート系：文字が拍に乗る</td></tr>
+  <tr><td>タイポ</td><td>タイポ系：組版と大小のコントラスト</td></tr>
+  <tr><td>スペース</td><td>スペース系：奥行き・回転・立体</td></tr>
+  <tr><td>文字PV</td><td>文字PV系：文字そのものが画面</td></tr>
+  <tr><td>バラード</td><td>バラード系：ゆっくり柔らかい動き</td></tr>
+</table>
+<figure>
+  <img src="assets/ja/11-tech-badges.png" alt="手法タブの背景グループを開くと、各部品の右に出どころバッジが出る">
+  <figcaption>図 8 ｜ 手法タブで「背景」グループを開いたところ。各部品名の右の小さなバッジが出どころで、ホバーで説明が出ます。</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">各家綜合の総スイッチ</span>　「各家綜合」のバッジ（ビート / タイポ / スペース / 文字PV / バラード）は、手法タブとかんたんモードにある「各家綜合の演出も使う」総スイッチの管理下にあります。オフにするとおまかせでは選ばれませんが、行ごとの手動指定は使えます。</p>
+</div>
+
+<h2 id="s5">5. ランダムとシード</h2>
+<p>この版ではランダムの入口を「行とカット」見出しの下にまとめ、まるごとランダムには確認を付けました。うっかり押して調整済みの設定が崩れるのを防ぐためです。3 つの入口とスタイル複数選択は同じ行にあり、左から「スタイル：指定なし → おまかせ → シャッフル」。ロックボタンは次の行で、段チップと同じ行に並びます。</p>
+
+<h3>5.1 まるごとランダムの 3 つの入口</h3>
+<table>
+  <tr><th>ボタン</th><th>対象範囲</th><th>変わるもの</th><th>確認</th></tr>
+  <tr><td><span class="ui">おまかせ</span></td><td>全体または編集中の段</td><td>スタイル・雰囲気・演出・配色・書体・構成をすべて引き直す</td><td>あり</td></tr>
+  <tr><td><span class="ui">シャッフル</span></td><td>全体または編集中の段</td><td>レイアウトと動きだけ引き直す。スタイル・雰囲気・配色・書体・部品スイッチはそのまま。ロック済みの行は保持</td><td>あり</td></tr>
+  <tr><td>演出タブの <span class="ui">新しいシード</span></td><td>全体または編集中の段</td><td>構成シードだけを替え、レイアウトと動きを引き直す</td><td>あり</td></tr>
+</table>
+<figure>
+  <img src="assets/ja/08-confirm-omakase.png" alt="おまかせの確認ダイアログ。何を引き直すか、ロック項目を残すかが本文に書かれている">
+  <figcaption>図 9 ｜ おまかせの確認ダイアログ：全体か第 N 段か、どの種類が変わるか、ロック項目を残すかが本文に書かれています。</figcaption>
+</figure>
+<p>キャンセル、<kbd>Esc</kbd>、ダイアログの外側を押した場合はどれもデータを変更しません。<kbd>R</kbd> キーも同じ入口を通ります。</p>
+
+<h3>5.2 部分的な引き直し：1 行・1 カット</h3>
+<ul>
+  <li>左カラム各行の末尾の 🎲：その行だけを引き直します。再生ヘッドがその行にあるときは <kbd>D</kbd> でも可。</li>
+  <li>下部のカット選択の右にある <span class="ui">このカットを引き直す</span>：今のカットのレイアウトと動きだけを替えます。</li>
+  <li><span class="ui">このカットをランダムに</span>：このカットの見た目全体（レイアウト・入り・出・装飾など）をランダム化します。</li>
+</ul>
+<p>部分的な引き直しは他の行に触れず、全体のスタイルや配色も変えません。引き直した行は自動でロックされます（次の章）。</p>
+
+<h3>5.3 かんたんモードの「ここだけ変更」</h3>
+<p>かんたんモードに切り替えると、右カラムの「ここだけ変更」に 4 つのボタンがあります。スタイル・配色・雰囲気・構成を替えるもので、確認は出ずにすぐ反映されます。おおむね満足していて 1 か所だけ直したいときに向いています。</p>
+
+<h3>5.4 シードと「この段 / 全体を継承」</h3>
+<p>シードは数値の並びで、レイアウトと動きの抽選結果を決めます。同じシードなら同じ構成になるので、ある版を再現できます。シードの入力欄は詳細モード → 演出タブにあり、単独の行を占めます。</p>
+<figure class="small">
+  <img src="assets/ja/19-seed-inherit.png" alt="ある段を編集中、シードの隣に全体を継承のバッジが出る">
+  <figcaption>図 10 ｜ ある段を編集中、シードの隣の灰色バッジが「全体を継承」。新しいシードを押すとミント色の「この段」に変わり、その段が独自のシードを持つことを示します。</figcaption>
+</figure>
+<table>
+  <tr><th>操作</th><th>影響範囲</th><th>シードの変化</th></tr>
+  <tr><td>全体モードで「新しいシード」</td><td>全体</td><td>全体のシードが変わる</td></tr>
+  <tr><td>ある段の編集中に「新しいシード」</td><td>その段だけ</td><td>その段に独自シードが入り、バッジが「この段」になる</td></tr>
+  <tr><td>「シャッフル」を押す</td><td>全体または今の段</td><td>その範囲のシードだけが変わる</td></tr>
+  <tr><td>入力欄の数値を手で変える</td><td>今の編集範囲</td><td>全体またはその段のシードに直接入る</td></tr>
+</table>
+
+<h2 id="s6">6. ロック：全体 / この段 <span class="new">調整</span></h2>
+<p>左カラムの各行の末尾に鍵アイコンがあります。ロックした行は「おまかせ」「シャッフル」「新しいシード」で変わらず、行内の切れ目・カット・レイアウトが保たれます。</p>
+
+<h3>6.1 全体モードの数え方</h3>
+<figure class="small">
+  <img src="assets/ja/09-lock-bar.png" alt="全体モードの全体ロックボタン。0/4 と表示">
+  <figcaption>図 11 ｜ 全体モード：ボタンは <span class="ui">全体をロック 0/4</span>。スラッシュのあとが全体の行数、前がロック済みの行数です。</figcaption>
+</figure>
+<ul>
+  <li>未ロックの行が残っているとボタンは「全体をロック n/N」で、押すと全体のすべての行をロックします。</li>
+  <li>すべてロック済みになると「全体を解除 N/N」に変わります。</li>
+  <li>段チップの行に収めるため文言は短くしてあります。「どの行に働くか、自動ロックはどうなるか」はマウス説明に書いてあるので、少し止めれば確認できます。</li>
+  <li>「手動編集で自動ロック」された行がある場合、解除を押すと 5 秒のカウントダウン確認が出ます。既定は<strong>自動ロックを残す</strong>で、手動ロックの行だけを解除します。カウントダウン終了・<kbd>Esc</kbd>・外側クリックは、いずれも「自動ロックを残す」になります。</li>
+</ul>
+
+<h3>6.2 段の編集中はその段だけに働く <span class="new">新規</span></h3>
+<p>段バーで「第 N 段」に入ると、ロックボタンは <span class="ui">この段をロック n/m</span> になり、数えるのはその段の行だけです。押してもその段だけをロック／解除し、他の段には触れません。「全体」に戻ると「全体をロック n/N」に戻ります。</p>
+<figure class="small">
+  <img src="assets/ja/18-lock-section.png" alt="第1段の編集中のロックボタン。この段をロック 0/1 と表示">
+  <figcaption>図 12 ｜ 「第1段」の編集中、ボタンは <span class="ui">この段をロック 0/1</span> で、この段の 1 行だけが対象です。</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">ランダムしても画面が変わらないとき</span>　まず左カラム上部の件数を見てください。全体がロックされていると、ランダムは全体のスタイルと配色だけを変え、行内のレイアウトや動きは動きません。</p>
+</div>
+
+<h2 id="s7">7. 元に戻す・履歴・自動保存</h2>
+<p>元に戻すが記録するのはプロジェクト全体のスナップショットで、どれか 1 つのボタンの値だけではありません。スタイル・雰囲気・シード・行ごとの上書き・ロック状態・段・カラム幅がまとめて戻ります。</p>
+<figure>
+  <img src="assets/ja/23-undo-bar.png" alt="タイムライン右上の元に戻す、縮小、ズームスライダー、拡大、曲全体のボタン">
+  <figcaption>図 13 ｜ タイムライン右上の <span class="ui">元に戻す</span>。ショートカットは <kbd>Ctrl</kbd>+<kbd>Z</kbd>、やり直しは <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> または <kbd>Ctrl</kbd>+<kbd>Y</kbd>。</figcaption>
+</figure>
+<h3>7.1 1 操作が 1 ステップ</h3>
+<ul>
+  <li>「おまかせ」を 1 回押して確認すると、元に戻すの区切りは 1 つだけ。1 回戻せばその全体が戻ります。</li>
+  <li>続けて 3 回ランダムすれば 3 ステップで、1 版ずつ戻れます。</li>
+  <li>行の手動編集、行のサイコロ、切れ目の変更、段の挿入・削除もそれぞれ 1 ステップ。スライダーのドラッグは 1 つにまとまります。</li>
+  <li>元に戻すは操作ツリー方式です。途中で別の操作をすると枝分かれしますが、最後まで戻れます。</li>
+</ul>
+<h3>7.2 履歴（◀ ▶）</h3>
+<p>再生バーの「◀ 前へ / 次へ ▶」は履歴の版を行き来するので、いくつかのランダム結果を見比べるのに向いています。元に戻すは操作順に戻り、履歴ボタンは版のスナップショット間を移動します。</p>
+<h3>7.3 自動保存</h3>
+<p>操作を止めて約 0.7 秒後にローカルの下書きを保存するので、再読み込みしても消えません。自動保存は元に戻すの履歴を消費しません。元に戻すは最大 200 ステップで、再読み込みや別プロジェクトを開くと消えます。</p>
+
+<h2 id="s8">8. 段ごとの編集：一部分だけ変える <span class="new">強化</span></h2>
+<p>既定では曲全体が 1 つのまとまり（「全体」）です。段の区切りを挿入すると全体をいくつかに分けられ、段ごとにスタイル・雰囲気・配色・書体・演出・部品スイッチ・統一感・文字組み・中央の余白、そして独自の構成シードを設定できます。</p>
+
+<h3>8.1 段の挿入</h3>
+<ol class="steps">
+  <li>タイムラインで分けたい位置を探し、右クリックします。</li>
+  <li>メニューの「第 N 行に段を挿入」を押します。段は最も近い行頭に吸着するので、文の途中で切れることはありません。</li>
+  <li>挿入すると、左カラムの行リストに緑の区切りが、タイムラインにミント色の破線と段番号の旗が出ます。</li>
+</ol>
+<figure>
+  <img src="assets/ja/14-context-menu.png" alt="タイムラインの右クリックメニュー：第 3 行に段を挿入、カットの頭へ移動、このカットを引き直す">
+  <figcaption>図 14 ｜ タイムラインの右クリックメニュー。カットの上で右クリックすると「カット #NN の頭へ移動」と「このカットを引き直す」も出ます。</figcaption>
+</figure>
+
+<h3>8.2 段バーと区切り</h3>
+<p>段バーは左から必ず「全体 → 第1段 → 第2段 …」です。<strong>「全体」は第 1 段ではありません</strong>。曲全体の基本設定で、第 1 段より前（前奏や空白）も覆います。挿入した最初の段が「第1段」です。そのため 1 段しか切っていなくても、いつでも「全体」に戻って全体を変えられ、両者が打ち消し合うことはありません。段バーの右側、同じ行がロックボタンで、単独の行を取りません。</p>
+<figure class="small">
+  <img src="assets/ja/15-section-bar.png" alt="左カラムの段切り替えバー：全体、第1段、第2段。右側がこの段のロックボタン">
+  <figcaption>図 15 ｜ 段バー：「全体」は全体を、「第1段 / 第2段」は各段を編集し、今の対象が強調されます。右側の同じ行に「この段をロック」。</figcaption>
+</figure>
+<div class="imgrow">
+  <figure>
+    <img src="assets/ja/16-line-list-sections.png" alt="行リストの段の区切り。第1段、第3行から、この段を編集 と書かれている">
+    <figcaption>図 16 ｜ 行リストの区切り：段名（第1段）、開始行（第3行から）、「この段を編集」。区切りのどこを押してもその段に入れます。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/ja/22-timeline-sections.png" alt="タイムライン上の段の破線と第1段・第2段の旗">
+    <figcaption>図 17 ｜ タイムライン上の段の目印：ミント色の破線＋段番号の旗（第1段・第2段）。</figcaption>
+  </figure>
+</div>
+
+<h3>8.3 チップと行リストの双方向移動 <span class="new">新規</span></h3>
+<ul>
+  <li><strong>段チップを押す</strong>：編集対象がその段に切り替わり、行リストはその段の区切りまでスクロールし、再生ヘッドが段頭へ飛ぶので、その段の絵をすぐ確認できます。</li>
+  <li><strong>段内の行を押す</strong>：編集対象がその段に切り替わって強調も同期します。行リストは作り直されず、スクロール位置も飛びません。</li>
+  <li><strong>タイムラインを押す／再生ヘッドをドラッグ</strong>：左カラムが再生ヘッドのある段へ自動で切り替わり、該当行までスクロールして約 1.2 秒だけ強調します。手で探す必要はありません。左→中央、中央→左のどちらも通ります。</li>
+</ul>
+<figure>
+  <img src="assets/ja/17-section-editing.png" alt="第1段の編集中の左カラム：段バーが第1段を強調し、行リストの段頭に区切りが出る">
+  <figcaption>図 18 ｜ 「第1段」を編集中：段バーが強調され、ロックボタンは「この段をロック 0/1」に。このときスタイルや演出の変更はこの段だけに働きます。</figcaption>
+</figure>
+
+<h3>8.4 段の編集と削除</h3>
+<p>タイムライン上で、ある段に属する位置を右クリックすると、メニューに「第 N 段を編集」と「第 N 段の区切りを削除…」が増えます。</p>
+<figure class="small">
+  <img src="assets/ja/20-context-menu-section.png" alt="段内の右クリックメニュー：第 2 段を編集、第 2 段の区切りを削除、第 4 行に段を挿入">
+  <figcaption>図 19 ｜ 段内の右クリックメニュー。削除項目は赤字で、ホバーしたときだけ赤い背景になり、誤クリックを避けます。</figcaption>
+</figure>
+<p>区切りを削除しても<strong>歌詞やカットは消えません</strong>。区切りが外れて前後の段が統合されるだけです。統合後にどちらの段のスタイルを使うかは、ダイアログの 4 つのボタンで決めます。</p>
+<figure>
+  <img src="assets/ja/21-delete-modal.png" alt="段の区切り削除ダイアログ：前の段のスタイルを残す、後の段のスタイルを残す、スタイルを引き直す、キャンセル">
+  <figcaption>図 20 ｜ 区切り削除の確認：見出しは「区切りを削除しますか？」、本文は第 2 段が前の段に統合され、歌詞とカットは削除されないことを説明します。</figcaption>
+</figure>
+<table>
+  <tr><th>ボタン</th><th>結果</th></tr>
+  <tr><td>前の段のスタイルを残す</td><td>統合後は前の段の設定を使い、後の段の上書きは破棄</td></tr>
+  <tr><td>後の段のスタイルを残す</td><td>統合後は後の段の設定を使い、前の段の上書きは破棄</td></tr>
+  <tr><td>スタイルを引き直す</td><td>統合後のまとまりをおまかせで引き直し、どちらの段の旧設定も残さない</td></tr>
+  <tr><td>キャンセル</td><td>何もせず、区切りはそのまま</td></tr>
+</table>
+<div class="note">
+  <p><span class="label">キャンセルの 3 通り</span>　どのボタンも押さない、<kbd>Esc</kbd>、ダイアログの外側を押す、はいずれも「キャンセル」です。削除後に <kbd>Ctrl</kbd>+<kbd>Z</kbd> で区切りと両方の段の設定を戻せます。</p>
+</div>
+
+<h2 id="s9">9. 行・カット・タイムライン</h2>
+<h3>9.1 左カラムの各行でできること</h3>
+<table>
+  <tr><th>コントロール</th><th>役割</th></tr>
+  <tr><td>行頭の時間（例 0.40、1.06）</td><td>そのカットの開始時刻。直接書き換えられ、タイムラインの行末をドラッグしても変えられます</td></tr>
+  <tr><td>レイアウトのドロップダウン</td><td>そのカットのレイアウト（例「大字インセット」「画面からはみ出す」「一字強調」）</td></tr>
+  <tr><td>＋ / ゴミ箱</td><td>この行にカットを 1 つ増やす／減らす</td></tr>
+  <tr><td>カット数 / レイアウト</td><td>この行を既定でいくつのカットに分けるか、レイアウトをどう配分するか。「自動（3）」の数字は実際のカット数</td></tr>
+  <tr><td>鉛筆</td><td>この行の歌詞をそのまま書き換える</td></tr>
+  <tr><td>タップのアイコン</td><td>この行から、曲に合わせて手でタップして同期（9.4 参照）</td></tr>
+  <tr><td>🎲</td><td>この行だけ引き直す（<kbd>D</kbd>）</td></tr>
+  <tr><td>鍵</td><td>この行をロックし、ランダムで変えない（<kbd>L</kbd>）</td></tr>
+</table>
+
+<h3>9.2 行末のドラッグと間奏</h3>
+<ul>
+  <li>タイムライン上部の小さな三角が行の区切りで、ドラッグするとその行の長さを変えられます。ドラッグ中は歌詞を変えず、離したときにすき間を確認します。</li>
+  <li>2 行の間に長い空白ができると、間奏が自動で 1 本入り、長さは空白をちょうど覆います（例 <code>[間奏 29.60]</code>）。</li>
+  <li>1 回のドラッグで入るのは最大 1 本で、ドラッグ中に何本も連続で入ることはありません。</li>
+  <li>間奏を数秒に固定したいときは、歌詞に <code>[間奏 8]</code> と直接書きます。</li>
+</ul>
+
+<h3>9.3 下部のカット選択</h3>
+<p>タイムラインのカットを押すと、プレビューの下にこのカットの情報バーとカット選択が出ます。左がレイアウト・入り・出・保持・装飾などの種類、右が候補の手法です。ここでの変更は今のカットだけに効き、その行は自動でロックされます。情報バーは常に 2 行分（約 58 ピクセル）を確保しているので、カットを切り替えても候補カードの数が変わっても上下に動かず、プレビューも圧迫されません。</p>
+
+<h3>9.4 曲に合わせてタップ同期</h3>
+<figure>
+  <img src="assets/ja/28-tap-panel.png" alt="行ごとのタップ同期パネル。タップ開始、戻る、カット切り替えなどのボタンがある">
+  <figcaption>図 21 ｜ 行のタップアイコンを押すと出るパネル。再生中に <kbd>Space</kbd> でカットを記録、<kbd>Tab</kbd> でカット切り替え、<kbd>Backspace</kbd> で戻ります。パネルを開くと上部固定の操作部は高さを譲ります。</figcaption>
+</figure>
+
+<h2 id="s10">10. 詳細モードの 4 タブ</h2>
+<h3>10.1 スタイル</h3>
+<figure>
+  <img src="assets/ja/24-style-tab.png" alt="スタイルタブ：スタイルカードのグリッド、書体、配色などの設定">
+  <figcaption>図 22 ｜ スタイルタブ：上が出どころバッジ付きのスタイルカード、下が書体や配色などの細項。カードを選ぶとすぐ適用され、カスタム配色はオフになります。</figcaption>
+</figure>
+
+<h3>10.2 演出 <span class="new">再配置</span></h3>
+<p>演出タブは上からいくつかのまとまりに分かれます。最上部が統一感と文字組みの 2 つの総スイッチ（「文字組み」は字間・助詞・欧文・前出しなどの行全体の挙動をまとめて制御します）。中ほどが動きの強さ・グリッチ・色ずれ・装飾量・カット密度・質感・背景切り替えなどのスライダー。その下が装飾の数字を隠す・装飾の時刻を隠す・フラッシュ。さらにコマ抜きと HUD。シードは最後の行を単独で占めます。</p>
+<figure>
+  <img src="assets/ja/10-fx-tab.png" alt="演出タブ：統一感と文字組み、スライダー群、装飾の数字/時刻を隠す、フラッシュ、コマ抜き、HUD、シード">
+  <figcaption>図 23 ｜ 演出タブの新しい並び。スライダー・スイッチ・ドロップダウンにはマウス説明があり、スライダーは現在値の意味（例：カット密度でおよそ何秒に 1 カット）も表示します。</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">ロック</span>　各スライダーの右に鍵があり、ロックした値はランダムで変わりません。シードの隣の「新しいシード」は構成だけを替え、スタイルと配色は動かしません。</p>
+</div>
+
+<h3>10.3 手法とタグ絞り込み <span class="new">新規</span></h3>
+<p>手法タブの上部は従来どおり名前の絞り込み欄で、この版はその右に <span class="ui">タグで絞り込み</span> ボタンを追加しました。開くと複数選択のメニューが 2 グループで出ます。上の「出どころ」は左のスタイル選択とバッジと同じ分類（追加分・追加分2・和風・ホラー系・文字PV系・キネティック系・ビート系・タイポ系・スペース系・文字PV系・バラード系）をそのまま使い、下の「効果タグ」は図形・ポップ・雑誌・情緒・柔らかい・グリッチ・ホラーなどの題材タグです。各項目の右の数字は該当数です。</p>
+<p>メニューは高さ約 58vh で常にスクロールバーが出るので、ホイールで下までたどれ、以前のように新しいタグが見えないところへ押し出されることはありません。下部の「クリア / 閉じる」はメニュー下端に固定され、一番下までスクロールする必要はありません。</p>
+<figure>
+  <img src="assets/ja/12-tag-menu.png" alt="タグ絞り込みメニュー：上が出どころ 11 項目、下が効果タグのグループ">
+  <figcaption>図 24 ｜ タグ絞り込みメニュー：上が「出どころ」（バッジと同じ分類で全 11 項目、バッジと件数付き）、下が「効果タグ」。ホイールでスクロールでき、下部の「クリア / 閉じる」は固定です。</figcaption>
+</figure>
+<p>絞り込みのルール：</p>
+<ul>
+  <li>複数のタグは<strong>和集合</strong>です。どれか 1 つに当てはまれば残ります。出どころタグと効果タグは混ぜて選べ、ルールは同じです。</li>
+  <li>タグの結果は名前の絞り込みと<strong>積集合</strong>になります。両方の条件を同時に満たす必要があります。</li>
+  <li>各グループの見出しには該当数（例「12/48」）が出ます。該当のないグループは自動でたたまれるので、1 つずつ開いて回る必要はありません。</li>
+  <li>タグ絞り込みも名前の絞り込みもスイッチの状態は変えず、見えない部品を一時的に隠すだけです。</li>
+</ul>
+<figure>
+  <img src="assets/ja/13-tech-filtered.png" alt="タグを 1 つ選ぶと、手法タブには該当するグループと部品だけが残る">
+  <figcaption>図 25 ｜ タグを 1 つ選んだあとの手法タブ。該当するグループだけが残り、見出しに該当数が出ます。</figcaption>
+</figure>
+
+<h3>10.4 書き出し</h3>
+<figure>
+  <img src="assets/ja/25-export-tab.png" alt="書き出しタブ：画面比、解像度、フレームレート、画質、背景、中央の余白、書き出し範囲と各ボタン">
+  <figcaption>図 26 ｜ 書き出しタブ：画面比、解像度、フレームレート、画質、背景（通常／グリーン／ブラック）、中央の余白、曲を含めるか、書き出し範囲、「MP4 を書き出す」などのボタン。</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">フレームレートの表記</span>　簡体字中国語版の 2 か所の fps は「帧率」に変えました。日本語・英語・繁体字版は fps のままで、これは原版の資料と照らし合わせやすいように意図的に残しています。</p>
+</div>
+
+<h2 id="s11">11. かんたんモード</h2>
+<p>かんたんモードは使用頻度の低いパラメータを隠し、おまかせ・テーマ・部品スイッチ・今の案の要約・「ここだけ変更」だけを残します。すばやく 1 本作りたいときや、パラメータに詳しくない人へ渡すときに向いています。</p>
+<figure>
+  <img src="assets/ja/26-easy-panel.png" alt="かんたんモードの右カラム：おまかせ、テーマ、前へ/次へ、部品スイッチ、今の案">
+  <figcaption>図 27 ｜ かんたんモード：上部がおまかせ・テーマ・案の履歴、その下が各種の部品スイッチと今の案の要約。さらに下へスクロールすると「ここだけ変更」があります。</figcaption>
+</figure>
+<figure class="small">
+  <img src="assets/ja/27-easy-grid.png" alt="かんたんモードのここだけ変更：スタイル、配色、雰囲気、構成">
+  <figcaption>図 28 ｜ ここだけ変更：スタイル / 配色 / 雰囲気 / 構成。</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">すすめ</span>　まず「おまかせ」で方向を探し、かんたんモードの「ここだけ変更」で微調整し、最後に詳細モードで書体と書き出しを整える流れが楽です。</p>
+</div>
+
+<h2 id="s12">12. 保存・読み込み・書き出し</h2>
+<h3>12.1 プロジェクトファイル</h3>
+<ul>
+  <li><strong>保存</strong>：歌詞・曲・すべての設定・段・行ごとの調整を 1 つの <code>.json</code> プロジェクトにまとめます。曲の音声を含むため、ファイルが大きいのは正常です。</li>
+  <li><strong>読み込み</strong>：プロジェクトファイルを読み、今のプロジェクトと置き換えます。読み込むと元に戻すの履歴は消えます。</li>
+  <li><strong>自動保存</strong>：ローカルの下書きは約 0.7 秒で自動保存され、再読み込みしても残ります。ただし別の PC に移るときやブラウザのデータを消す前は、手動で「保存」してください。</li>
+  <li><strong>初期化</strong>：歌詞・曲・設定・履歴を消して初期状態に戻します。元に戻せません。</li>
+</ul>
+<h3>12.2 書き出し</h3>
+<p>よく使うのは「MP4 を書き出す」です。長い曲や 1080p 以上でブラウザのメモリが足りないときは、「MP4（大きな動画用・ファイルに直接保存）」（Chrome / Edge）に切り替えられます。編集で重ねる場合は「透過 PNG 前景／後景（ZIP）」か、グリーンバック／ブラックバックでの書き出しを使います。</p>
+<div class="note">
+  <p><span class="label">書体について</span>　編集画面は OS の既定フォント（日本語環境なら游ゴシックやメイリオ、英語環境なら Segoe UI など）を使います。歌詞そのものの書体はスタイルのプリセットと書体設定で決まり、両者は影響し合いません。</p>
+</div>
+
+<h2 id="s13">13. ショートカットとよくある質問</h2>
+<h3>13.1 ショートカット</h3>
+<table>
+  <tr><th>キー</th><th>動作</th></tr>
+  <tr><td><kbd>Space</kbd></td><td>再生 / 一時停止</td></tr>
+  <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>1 コマ戻る / 進む。<kbd>Shift</kbd> を押しながらで 1 秒</td></tr>
+  <tr><td><kbd>R</kbd></td><td>おまかせ（確認あり）</td></tr>
+  <tr><td><kbd>D</kbd></td><td>再生位置の行を引き直す</td></tr>
+  <tr><td><kbd>L</kbd></td><td>再生位置の行をロック / 解除</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>元に戻す</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> または <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>やり直す</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>ダイアログ / メニューを閉じる。タップモードではタップを終了</td></tr>
+</table>
+
+<h3>13.2 よくある質問</h3>
+<h4>再生バーの「シャッフル／おまかせ」はどこへ</h4>
+<p>左カラム「行とカット」見出しの下へ移り、3 つが 1 行にまとまりました。「スタイル：指定なし → おまかせ → シャッフル」です。再生バーには再生・進行・ループ・音量・履歴だけが残っています。</p>
+<h4>「全体」と「第1段」の違いは</h4>
+<p>「全体」は曲全体の基本設定で、第 1 段より前の前奏や空白も覆います。「第1段」は挿入した最初の段です。段は第1段から番号が振られるので、「全体ボタンがない」「最初の段が第2段と呼ばれる」といったことは起きません。全体を変えるときは「全体」、ある段だけ変えるときはその段名を押します。</p>
+<h4>書き出しページが fps ではなく「帧率」なのはなぜ</h4>
+<p>簡体字中国語版では fps を一律「帧率」と訳しています。日本語・英語・繁体字版は fps のままで、機能はまったく同じです。</p>
+<h4>39 もスタイルがあると探すのが大変</h4>
+<p>スタイルメニュー上部の検索欄に名前のキーワードを入れてください。「全選択」してから外していく方法や、「クリア」で指定なしに戻す方法もあります。</p>
+<h4>「この段をロック」と「全体をロック」の違いは</h4>
+<p>「全体をロック」は曲全体のすべての行を数えて操作します。ある段に入ると「この段をロック」に変わり、その段の行だけを数えて操作します。「全体」に戻れば全体の数え方に戻ります。</p>
+<h4>3 カラムのドラッグや折りたたみが効かない</h4>
+<p>ウィンドウ幅が 1180 ピクセル以下のとき、またはスマートフォン向け画面ではドラッグと折りたたみは自動で無効になります。ウィンドウを広げると使えます。仕切りをダブルクリックすると既定の幅に戻ります。</p>
+<h4>下へスクロールするとランダムのボタンが見えない</h4>
+<p>この版では「行とカット」の操作部が上部に固定されるので、通常は左カラムの上端に残ります。見えない場合は、左側で行リストがスクロールしているか（ページ全体ではないか）を確認してください。</p>
+<h4>ランダムしても画面がほとんど変わらない</h4>
+<p>左カラム上部の件数を見てください。全体がロックされていると、ランダムは全体のスタイルと配色だけを変え、行内のレイアウトは動きません。1 行だけ解放するならその行の鍵を、すべて解放するなら「全体を解除」を押します。</p>
+<h4>タイムラインを押すと左カラムも動きますか</h4>
+<p>動きます。タイムラインを押すか再生ヘッドをドラッグすると、左カラムは再生ヘッドのある段へ切り替わり、該当行までスクロールして約 1.2 秒強調します。「左の行を押す → タイムラインが動く」とちょうど双方向です。</p>
+<h4>カットを切り替えると下の情報バーが上下しますか</h4>
+<p>しません。中央下のバーは 2 行分（約 58 ピクセル）を常に確保しているので、候補カードの数が変わってもその範囲内で折り返すだけです。プレビューの高さも安定します。</p>
+<h4>何度もランダムしたあと、最初に戻したい</h4>
+<p><kbd>Ctrl</kbd>+<kbd>Z</kbd> を続けて押すと 1 版ずつ戻ります。再生バーの「◀ 前へ」で 1 つずつ見返すこともできます。元に戻すは最大 200 ステップです。</p>
+<h4>段を削除すると歌詞も消えますか</h4>
+<p>消えません。消えるのは区切りだけで、前後の段は統合されます。歌詞とカットは残り、統合後は選んだ側のスタイルを使います。</p>
+<h4>段のシードはどこで見ますか</h4>
+<p>その段に入って詳細モード → 演出タブを開くと、シード欄の隣に「この段」か「全体を継承」が出ます。</p>
+<h4>バッジが多くて意味がわからない</h4>
+<p>バッジにマウスを乗せると説明が全文出ます。第 4 章にも対照表があります。バッジは出どころを示すだけで、使い方には影響しません。</p>
+<h4>タグ絞り込みと名前の絞り込みはぶつかりますか</h4>
+<p>ぶつかりません。複数のタグはまず和集合、そのあと名前の絞り込みと積集合になります。両方を同時に使うことも、片方だけ使うこともできます。</p>
+<h4>タグに「出どころ」のグループがあるのはなぜ</h4>
+<p>「出どころ」は左のスタイル選択と部品バッジと同じ定義（追加分 / 和風 / ホラー系 / ビート系 / タイポ系 / スペース系 / 文字PV系 / バラード系など全 11 項目）なので、絞り込み結果とバッジの出どころが一致します。題材のタグを見たいときは、さらに下へスクロールすると「効果タグ」があります。</p>
+
+<footer style="margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)">
+  <p>JIZURA 取扱説明書 · 作者 Zack-HaozhengLiu · 2026-12-11</p>
+  <p>本作品は非公式の派生版で、hakoniwa による <a href="https://github.com/852wa/JIZURA">JIZURA</a> v0.13.0（MIT License）を基にしています。ソフトウェアは「現状のまま」提供され、保証は付きません。出力物の歌詞と音楽の権利はそれぞれの権利者に帰属します。</p>
+  <p><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio">GitHub リポジトリ</a>　·　<a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/index.md">研究ドキュメント全文</a>　·　<a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/LICENSE">ライセンス</a></p>
+</footer>
+</div>
+</body>
+</html>

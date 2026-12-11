@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIZURA User Manual</title>
+<style>
+  :root{
+    --ink:#1f1d1a;
+    --muted:#6b665e;
+    --line:#e2ddd2;
+    --paper:#fbfaf7;
+    --panel:#ffffff;
+    --accent:#b07d12;
+    --mint:#1f8f5f;
+    --tip-bg:#fff8e7;
+    --note-bg:#f3f6f8;
+    --new-bg:#e8f6ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:52px 28px 90px}
+  header.hero{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700;margin:0 0 8px}
+  h1{font-size:34px;line-height:1.35;margin:0 0 12px}
+  .sub{font-size:15px;color:var(--muted);margin:0}
+  .meta{font-size:13px;color:var(--muted);margin-top:14px}
+  .langs{font-size:13px;color:var(--muted);margin-top:10px}
+  .langs a{color:var(--accent);text-decoration:none;margin:0 4px}
+  .langs a:first-child{margin-left:0}
+  .langs .cur{color:var(--ink);font-weight:700;margin:0 4px}
+  h2{font-size:24px;line-height:1.4;margin:58px 0 16px;padding-left:12px;border-left:5px solid var(--accent)}
+  h3{font-size:18px;line-height:1.5;margin:32px 0 10px}
+  h4{font-size:16px;margin:22px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:6px 0}
+  strong{font-weight:700}
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 24px;margin:28px 0 8px}
+  nav.toc h2{font-size:16px;margin:0 0 8px;border:0;padding:0}
+  nav.toc ol{margin:0;padding-left:20px;font-size:15px}
+  nav.toc li{margin:3px 0}
+  figure{margin:26px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px}
+  figure img{display:block;width:100%;height:auto;border-radius:3px}
+  figure.small img{max-width:560px;margin:0 auto}
+  figcaption{font-size:13px;line-height:1.7;color:var(--muted);margin-top:9px;text-align:center}
+  table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+  th{background:#f3efe5;font-weight:700;white-space:nowrap}
+  td ul{margin:2px 0;padding-left:18px}
+  .tip,.note{border-left:4px solid var(--accent);background:var(--tip-bg);padding:12px 16px;margin:18px 0;border-radius:0 4px 4px 0}
+  .note{border-left-color:#7e93a5;background:var(--note-bg)}
+  .tip p,.note p{margin:4px 0}
+  .label{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+  .new{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;background:var(--new-bg);color:var(--mint);font-size:12px;font-weight:700;vertical-align:2px;letter-spacing:.04em}
+  kbd{display:inline-block;padding:1px 6px;border:1px solid #cfc8ba;border-bottom-width:2px;border-radius:4px;background:#fff;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5;color:#3a352d}
+  code{font-family:Consolas,"Courier New",monospace;font-size:13.5px;background:#f3efe5;border-radius:3px;padding:1px 5px}
+  .steps{counter-reset:step;list-style:none;padding-left:0}
+  .steps>li{counter-increment:step;position:relative;padding-left:38px;margin:14px 0}
+  .steps>li::before{content:counter(step);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:700;text-align:center;line-height:26px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .imgrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  .imgrow figure{margin:0}
+  .ui{display:inline-block;padding:0 6px;border:1px solid #d8d1c3;border-bottom-width:2px;border-radius:4px;background:#fff;font-size:14px;font-weight:600;color:#4a4338;line-height:1.6}
+  .updates{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 24px;margin:18px 0 8px}
+  .updates h2{font-size:16px;margin:0 0 8px;border:0;padding:0}
+  .updates ol{font-size:14.5px;margin:0;padding-left:22px}
+  .updates a{color:var(--accent);text-decoration:none}
+  @media (max-width:700px){
+    .wrap{padding:32px 18px 60px}
+    h1{font-size:26px} h2{font-size:21px}
+    .two-col,.imgrow{grid-template-columns:1fr}
+    table{font-size:13.5px} th{white-space:normal}
+  }
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    figure{break-inside:avoid;page-break-inside:avoid}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">E N G L I S H · O F F I C I A L  R E L E A S E</p>
+  <h1>JIZURA User Manual</h1>
+  <p class="sub">For JIZURA Page-Engineering Edition (based on JIZURA v0.13.0)</p>
+  <p class="meta">Author: Zack-HaozhengLiu　·　Date: 2026-12-11</p>
+  <p class="langs">Language: <a href="manual-zh-hans.html">简体中文</a><a href="manual-zh-hant.html">繁體中文</a><span class="cur">English</span><a href="manual-ja.html">日本語</a></p>
+</header>
+
+<p class="note" style="border-left-color:#7e93a5;background:var(--note-bg);padding:12px 16px;border-radius:0 4px 4px 0">
+  This manual is a translation of the Simplified Chinese edition. If any wording differs from the actual
+  interface, or if you find a mistake, please tell us in
+  <a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/issues">Issues</a>.
+</p>
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1">Your first version in three minutes</a></li>
+    <li><a href="#s2">Interface overview and the three columns</a></li>
+    <li><a href="#s3">Theme: multi-select from 39 concrete styles</a></li>
+    <li><a href="#s4">Badges: see where each part comes from</a></li>
+    <li><a href="#s5">Random system and seeds</a></li>
+    <li><a href="#s6">Locking: whole piece / this section</a></li>
+    <li><a href="#s7">Undo, history and autosave</a></li>
+    <li><a href="#s8">Section editing: change only a part</a></li>
+    <li><a href="#s9">Lines, cuts and the timeline</a></li>
+    <li><a href="#s10">The four tabs in detailed mode</a></li>
+    <li><a href="#s11">Easy mode</a></li>
+    <li><a href="#s12">Save, open and export</a></li>
+    <li><a href="#s13">Shortcuts and FAQ</a></li>
+  </ol>
+</nav>
+
+<div class="updates">
+  <h2>What's new in v3.1 (15 items)</h2>
+  <ol>
+    <li>Themes are now 39 concrete styles with multi-select, search, select-all and clear; the default is unconstrained (<a href="#s3">Ch. 3</a>).</li>
+    <li>Badges are split by origin: 追 / 追2 / 和 / 文 / 動 / 恐 / 節拍 / 排版 / 空間 / 字PV / 抒情 (<a href="#s4">Ch. 4</a>).</li>
+    <li>The Effects tab was reordered: unification and typesetting on top, detail switches grouped, seed on its own row, hover tips on every control (<a href="#s10">Ch. 10</a>).</li>
+    <li>Controls and badges all gained hover descriptions, so a short pause tells you what they do (Ch. 4, 10).</li>
+    <li>The Techniques tab adds a <em>tag</em> multi-select next to the name filter, grouped into "Source" and "Effect tags"; the sources reuse the badge taxonomy (<a href="#s10">Ch. 10</a>).</li>
+    <li>The tag menu has a scrollbar and wheel support so you can keep scrolling down; "Clear / Close" stays fixed at the bottom.</li>
+    <li>Tags are unioned first, then intersected with the name filter; each group shows its hit count and empty groups collapse (<a href="#s10">Ch. 10</a>).</li>
+    <li>The two fps labels on the export page read 帧率 in Simplified Chinese; Japanese / English / Traditional Chinese still say fps (<a href="#s10">Ch. 10</a>).</li>
+    <li>Section chips and the line list navigate both ways: a chip switches the section and jumps to its start, clicking a line inside a section switches to it; clicking the timeline playhead also locates the left column (<a href="#s8">Ch. 8</a>).</li>
+    <li>The section bar keeps "Whole piece" (base settings for the song); actual sections are numbered from "Section 1", so numbering no longer shifts (<a href="#s8">Ch. 8</a>).</li>
+    <li>While editing a section, the lock count and one-click lock apply only to that section and the button reads "Lock section / Unlock"; in whole-piece mode it reads "Lock whole piece / Unlock" (<a href="#s6">Ch. 6</a>).</li>
+    <li>Style, Randomize and Shuffle now share one row, making the line-and-cut control area tighter; the transport bar is a single row (<a href="#s5">Ch. 5</a>).</li>
+    <li>The centre bottom bar reserves two lines for cut information, so it no longer jumps when you switch cuts (<a href="#s9">Ch. 9</a>).</li>
+    <li>The "Lines &amp; cuts" controls stick to the top, so they stay reachable at any scroll position; the tap panel pushes them down automatically (Ch. 2, 9).</li>
+    <li>The timeline and cut information moved up; column widths plus preview and track heights are draggable, side columns collapse, double-click restores defaults (<a href="#s2">Ch. 2</a>).</li>
+  </ol>
+</div>
+
+<h2 id="s1">1. Your first version in three minutes</h2>
+<p>JIZURA's flow is short: drop in lyrics and music, randomize once, export. A first-run tour may appear in the lower right corner; just click "Skip".</p>
+<ol class="steps">
+  <li>Paste lyrics into the "Lyrics" box in the left column, or click "Load LRC / SRT".</li>
+  <li>In "Music &amp; time", click "Load music" and pick your song file; cuts are aligned to the beat automatically.</li>
+  <li>Under the "Lines &amp; cuts" heading in the left column, click <span class="ui">Randomize</span> (or press <kbd>R</kbd>).</li>
+  <li>Click "Randomize" again in the confirmation dialog. If you want to know what will change, read the body text first.</li>
+  <li>When you are happy, go to the "Export" tab on the right and click "Export MP4".</li>
+</ol>
+<div class="tip">
+  <p><span class="label">Moved</span>　This version moved all three entries below the "Lines &amp; cuts" heading and packed them into one compact row: style multi-select → <span class="ui">Randomize</span> → <span class="ui">Shuffle</span>. The next row holds the section bar and the lock button instead of giving each its own line. The centre transport bar keeps only play, progress, loop, volume and history, and is now one row as well (Figs. 1 and 2).</p>
+</div>
+<div class="imgrow">
+  <figure>
+    <img src="assets/en/02-transport.png" alt="Single-row transport bar: play, timecode, progress, loop, volume, previous/next">
+    <figcaption>Fig. 1 ｜ Single-row transport: play, timecode, progress, loop, volume, history (◀ ▶).</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/en/03-rollbar.png" alt="Shuffle, style multi-select and Randomize under the Lines &amp; cuts heading">
+    <figcaption>Fig. 2 ｜ Under "Lines &amp; cuts": style multi-select, Randomize and Shuffle share a row; the row beneath shows the whole-piece lock count.</figcaption>
+  </figure>
+</div>
+
+<h2 id="s2">2. Interface overview and the three columns <span class="new">Relayout</span></h2>
+<p>The editor is split into three columns from left to right: lyrics and the line list on the left, preview plus transport and timeline in the middle, style and export on the right. The topmost row holds project-level buttons.</p>
+<figure>
+  <img src="assets/en/01-overview.png" alt="JIZURA editor overview: lyrics and line list on the left, preview and single-row transport in the middle, style tabs on the right">
+  <figcaption>Fig. 3 ｜ The whole interface. Top row, left to right: title, artist, easy/detailed toggle, language, open, save, export to AE, reset, help.</figcaption>
+</figure>
+
+<h3>2.1 What each column is for</h3>
+<table>
+  <tr><th>Area</th><th>Main content</th><th>Typical use</th></tr>
+  <tr>
+    <td>Left</td>
+    <td>Lyrics input, load LRC / SRT; music and time; line and cut list with its control area</td>
+    <td>Edit lyrics, align timing, adjust cut points and cuts line by line, lock a line</td>
+  </tr>
+  <tr>
+    <td>Centre</td>
+    <td>Preview, single-row transport, timeline, cut info bar, bottom cut picker</td>
+    <td>Watch the result, drag line ends, insert sections by right-click, change one cut's layout</td>
+  </tr>
+  <tr>
+    <td>Right</td>
+    <td>Easy mode: Randomize + "change only this"; detailed mode: Style / Effects / Techniques / Export tabs</td>
+    <td>Set the overall style, tune effect strength, filter techniques, export video</td>
+  </tr>
+</table>
+
+<h3>2.2 Columns, preview and track are all draggable <span class="new">New</span></h3>
+<p>A draggable splitter sits between each pair of columns and turns into a left–right arrow on hover. Default widths (in a 1500 px window) are about 280 for the left column, roughly 60% (about 888) for the centre, and 320 for the right.</p>
+<table>
+  <tr><th>Drag handle</th><th>Range</th><th>Reset</th></tr>
+  <tr><td>Between left and centre</td><td>Left column 270–420 px</td><td rowspan="4">Double-click a splitter to restore the default; you can also click ◀ / ▶ beside the preview to collapse and expand the side columns</td></tr>
+  <tr><td>Between centre and right</td><td>Right column 280–460 px</td></tr>
+  <tr><td>Between preview and timeline</td><td>Preview at least 180 px, track at least 140 px</td></tr>
+  <tr><td>The centre column itself</td><td>At least 480 px</td></tr>
+</table>
+<p>The layout is stored in the browser under <code>jizura.layout.v1</code>, so it reopens the way you left it. When the window is 1180 px wide or narrower, or on the mobile interface, dragging and collapsing switch off so narrow screens are not squeezed.</p>
+<figure>
+  <img src="assets/en/05-collapsed.png" alt="Interface with the left column collapsed; an expand button remains on the left of the preview">
+  <figcaption>Fig. 4 ｜ With the left column collapsed, an expand button stays beside the preview; click it when you need the column back.</figcaption>
+</figure>
+
+<h3>2.3 The "Lines &amp; cuts" controls stick to the top</h3>
+<p>With many lines, the left column scrolls a long way. This version makes the heading, the random buttons, the style multi-select and the lock bar sticky: wherever you scroll, they stay at the top of the left column instead of forcing you back up.</p>
+<figure>
+  <img src="assets/en/04-left-sticky.png" alt="After scrolling the left column, the Lines &amp; cuts controls stay pinned at the top">
+  <figcaption>Fig. 5 ｜ After scrolling down, the Lines &amp; cuts controls stay pinned at the top while the line list scrolls underneath.</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">Tap panel</span>　When you open the "tap to sync" panel from a line, the control area yields its height automatically (driven by the CSS variable <code>--jz-tap-h</code>) so it never covers the tap buttons.</p>
+</div>
+
+<h3>2.4 Preview, timeline and cut information</h3>
+<p>The timeline and cut info bar moved up as a whole, filling the empty space so the preview is no longer compressed. Drag the splitter between preview and track to give height to the picture or to the track as you prefer.</p>
+
+<h2 id="s3">3. Theme: multi-select from 39 concrete styles <span class="new">Reworked</span></h2>
+<p>Themes used to be broad groups such as "text PV / kinetic / Japanese". This version replaces them with 39 concrete styles that you can multi-select, or ignore entirely.</p>
+
+<h3>3.1 Where to choose</h3>
+<ul>
+  <li>The <span class="ui">Style: any</span> button under the "Lines &amp; cuts" heading in the left column (Fig. 2).</li>
+  <li>The "Theme" row in the right column of easy mode.</li>
+</ul>
+
+<h3>3.2 What the menu contains</h3>
+<figure>
+  <img src="assets/en/06-theme-menu.png" alt="39-style multi-select menu: search box, select all, clear, selected count and grouped list">
+  <figcaption>Fig. 6 ｜ The style menu: a search box with "Select all / Clear" on top, "n / 39 selected" at the upper right, and concrete styles listed in four groups.</figcaption>
+</figure>
+<table>
+  <tr><th>Group</th><th>Content</th></tr>
+  <tr><td>First release</td><td>Styles from the original public release, such as "mono gray diff", "deep crimson signal", "pop magenta", "paper and ink", "dark HUD", "mint terminal"</td></tr>
+  <tr><td>Horror</td><td>Styles leaning towards horror</td></tr>
+  <tr><td>Added (add-on set)</td><td>Styles added after the first public release</td></tr>
+  <tr><td>Community mix</td><td>Styles taken from other forks (beat / layout / spatial / text PV / lyrical)</td></tr>
+</table>
+
+<h3>3.3 Selection rules</h3>
+<ul>
+  <li><strong>Nothing selected</strong>: the button reads "Style: any" and random picks from every style.</li>
+  <li><strong>One selected</strong>: random only lands on that style.</li>
+  <li><strong>Several selected</strong>: random draws among them with replacement, so the same one may repeat.</li>
+  <li>After you pick styles the button reads "Style: n selected" and the source switches that style needs (add-on set, Japanese, community mix, and so on) turn on automatically. It only turns things on; it never turns off what you already enabled.</li>
+  <li>While editing section N, the selection is written into that section only; switching back to "Whole piece" is unaffected.</li>
+</ul>
+<figure>
+  <img src="assets/en/07-theme-selected.png" alt="Two styles ticked in the style menu; the upper right shows 2 / 39 selected">
+  <figcaption>Fig. 7 ｜ After ticking, the counter reads "2 / 39"; the menu stays open so you can keep selecting.</figcaption>
+</figure>
+
+<h2 id="s4">4. Badges: see where each part comes from <span class="new">New</span></h2>
+<p>The small badges on the Techniques tab and on style cards are now split by origin. A part can carry several badges; hover over one to see its full meaning.</p>
+<table>
+  <tr><th>Badge</th><th>Meaning</th></tr>
+  <tr><td>追</td><td>Parts added after the first public release</td></tr>
+  <tr><td>追2</td><td>Add-on set 2: parts added in v0.12</td></tr>
+  <tr><td>和</td><td>Japanese staging and motifs (lanterns, shoji, fans, family crests)</td></tr>
+  <tr><td>文</td><td>Text-PV family: pictures built from lines, numbers and letterforms</td></tr>
+  <tr><td>動</td><td>Kinetic family: bouncing and stacking word blocks</td></tr>
+  <tr><td>恐</td><td>Horror parts</td></tr>
+  <tr><td>節拍</td><td>Beat family: text landing on the beat</td></tr>
+  <tr><td>排版</td><td>Layout family: grid and size contrast</td></tr>
+  <tr><td>空間</td><td>Spatial family: depth, rotation, 3D</td></tr>
+  <tr><td>字PV</td><td>Letter PV family: the type itself is the picture</td></tr>
+  <tr><td>抒情</td><td>Lyrical family: slow, gentle motion</td></tr>
+</table>
+<figure>
+  <img src="assets/en/11-tech-badges.png" alt="The background group of the Techniques tab expanded, with an origin badge on the right of each part">
+  <figcaption>Fig. 8 ｜ The "Background" group expanded on the Techniques tab: the small badge right of each name shows the origin; hover for the description.</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">Community-mix master switch</span>　Community-mix badges (節拍 / 排版 / 空間 / 字PV / 抒情) are still governed by the "also use community-mix staging" master switch on the Techniques tab and in easy mode. Turning it off keeps random from picking them, but per-line manual assignment still works.</p>
+</div>
+
+<h2 id="s5">5. Random system and seeds</h2>
+<p>This version gathers the random entries under the "Lines &amp; cuts" heading and adds confirmation to whole-set randomizing, so a stray click cannot scramble settings you already tuned. The three entries share a row with the style multi-select, from left to right "Style: any → Randomize → Shuffle"; the lock button sits on the next row together with the section chips.</p>
+
+<h3>5.1 The three whole-set random entries</h3>
+<table>
+  <tr><th>Button</th><th>Scope</th><th>What changes</th><th>Confirms</th></tr>
+  <tr><td><span class="ui">Randomize</span></td><td>Whole piece or the current section</td><td>Style, mood, effects, palette, fonts and arrangement are all redrawn</td><td>Yes</td></tr>
+  <tr><td><span class="ui">Shuffle</span></td><td>Whole piece or the current section</td><td>Only layout and motion are redrawn; style, mood, palette, fonts and part switches stay; locked lines are kept</td><td>Yes</td></tr>
+  <tr><td><span class="ui">New seed</span> on the Effects tab</td><td>Whole piece or the current section</td><td>Changes only the arrangement seed, redrawing layout and motion</td><td>Yes</td></tr>
+</table>
+<figure>
+  <img src="assets/en/08-confirm-omakase.png" alt="Randomize confirmation dialog stating what will be redrawn and whether locked items survive">
+  <figcaption>Fig. 9 ｜ The Randomize confirmation: the body states whether it applies to the whole piece or section N, which categories change, and whether locked items survive.</figcaption>
+</figure>
+<p>Clicking cancel, pressing <kbd>Esc</kbd>, or clicking outside the dialog changes nothing; the <kbd>R</kbd> shortcut goes through the same entry.</p>
+
+<h3>5.2 Local redraws: one line, one cut</h3>
+<ul>
+  <li>The 🎲 at the end of each left-column row redraws that line only. With the playhead on that line you can also press <kbd>D</kbd>.</li>
+  <li><span class="ui">Redraw this cut</span> on the right of the bottom cut picker changes just the current cut's layout and motion.</li>
+  <li><span class="ui">Randomize this cut</span> randomizes the cut's entire appearance (layout, in, out, decoration and so on).</li>
+</ul>
+<p>Local redraws leave other lines alone and never touch the global style or palette; redrawn lines are locked automatically (see the next chapter).</p>
+
+<h3>5.3 "Change only this" in easy mode</h3>
+<p>Switch to easy mode and the right column shows "Change only this" with four buttons: change style, change palette, change mood, change arrangement. They skip confirmation and apply instantly, which suits the stage where you are mostly happy and only want to nudge one thing.</p>
+
+<h3>5.4 Seeds and "this section / inherit whole piece"</h3>
+<p>A seed is a number that decides the draw for layout and motion. The same seed produces the same arrangement, which makes a version reproducible. The seed field lives on detailed mode → Effects and takes a row of its own.</p>
+<figure class="small">
+  <img src="assets/en/19-seed-inherit.png" alt="While editing a section, the seed shows an inherit-whole-piece badge">
+  <figcaption>Fig. 10 ｜ While editing a section, a grey badge beside the seed reads "Inherit whole piece"; after clicking "New seed" it turns mint and reads "This section", meaning the section now has its own seed.</figcaption>
+</figure>
+<table>
+  <tr><th>Action</th><th>Scope</th><th>Seed effect</th></tr>
+  <tr><td>Click "New seed" in whole-piece mode</td><td>Whole piece</td><td>Changes the whole-piece seed</td></tr>
+  <tr><td>Click "New seed" while editing a section</td><td>That section only</td><td>Writes a section-local seed and the badge becomes "This section"</td></tr>
+  <tr><td>Click "Shuffle"</td><td>Whole piece or the current section</td><td>Changes the seed of that scope only</td></tr>
+  <tr><td>Type a different number in the field</td><td>The current edit scope</td><td>Writes straight into the whole-piece or section seed</td></tr>
+</table>
+
+<h2 id="s6">6. Locking: whole piece / this section <span class="new">Adjusted</span></h2>
+<p>Every row in the left column ends with a lock icon. Locked lines are untouched by "Randomize", "Shuffle" and "New seed"; their cut points, cuts and layouts survive.</p>
+
+<h3>6.1 Counting in whole-piece mode</h3>
+<figure class="small">
+  <img src="assets/en/09-lock-bar.png" alt="Whole-piece lock button showing 0/4">
+  <figcaption>Fig. 11 ｜ Whole-piece mode: the button reads <span class="ui">Lock whole piece 0/4</span>; the number after the slash is the total line count and the number before it is how many are locked.</figcaption>
+</figure>
+<ul>
+  <li>While unlocked lines remain, the button reads "Lock whole piece n/N"; one click locks every line in the piece.</li>
+  <li>When all are locked it becomes "Unlock whole piece N/N".</li>
+  <li>The label is shortened because it has to fit the section-chip row; which lines it affects and what happens to automatic locks is written in the hover tip, so a short pause confirms it.</li>
+  <li>If some lines were "auto-locked after manual editing", unlocking first shows a 5-second countdown confirmation that <strong>keeps automatic locks</strong> by default and releases only the manual ones. Letting the countdown finish, pressing <kbd>Esc</kbd> or clicking outside all mean "keep automatic locks".</li>
+</ul>
+
+<h3>6.2 Editing a section affects that section only <span class="new">New</span></h3>
+<p>After clicking a section chip to enter "Section N", the lock button becomes <span class="ui">Lock section n/m</span> and counts only that section's lines; clicking it locks or unlocks that section alone. Switching back to "Whole piece" restores "Lock whole piece n/N".</p>
+<figure class="small">
+  <img src="assets/en/18-lock-section.png" alt="Lock button while editing Section 1, showing Lock section 0/1">
+  <figcaption>Fig. 12 ｜ Editing "Section 1": the button reads <span class="ui">Lock section 0/1</span> and covers just the single line in this section.</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">Why nothing changed after randomizing</span>　Check the counter at the top of the left column first. When the whole piece is locked, randomizing changes only the global style and palette; in-line layouts and motion stay put.</p>
+</div>
+
+<h2 id="s7">7. Undo, history and autosave</h2>
+<p>Undo stores a snapshot of the whole project, not the value behind one button. Style, mood, seed, per-line overrides, lock state, sections and column widths are all restored together.</p>
+<figure>
+  <img src="assets/en/23-undo-bar.png" alt="Undo, zoom out, zoom slider, zoom in and whole-song buttons at the upper right of the timeline">
+  <figcaption>Fig. 13 ｜ <span class="ui">Undo</span> at the upper right of the timeline. Shortcut <kbd>Ctrl</kbd>+<kbd>Z</kbd>; redo is <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd>.</figcaption>
+</figure>
+<h3>7.1 One action, one step</h3>
+<ul>
+  <li>Clicking "Randomize" once and confirming creates a single undo step; one undo rolls the whole thing back.</li>
+  <li>Three randomizes in a row are three steps, so you can walk back version by version.</li>
+  <li>Editing a line by hand, clicking a line's dice, changing a cut point, inserting or deleting sections each count as one step; dragging a slider is merged into one.</li>
+  <li>Undo uses an operation tree: doing something else mid-way creates a branch, but you can still walk all the way back.</li>
+</ul>
+<h3>7.2 History (◀ ▶)</h3>
+<p>"◀ Previous / Next ▶" on the transport steps between history versions, which is handy for comparing a few random results. Undo walks back in operation order, while the history buttons jump between version snapshots.</p>
+<h3>7.3 Autosave</h3>
+<p>About 0.7 seconds after you stop, a local draft is saved and survives a reload. Autosave does not consume undo history; undo holds up to 200 steps and is cleared when you reload or open another project.</p>
+
+<h2 id="s8">8. Section editing: change only a part <span class="new">Enhanced</span></h2>
+<p>By default the whole song is one part ("Whole piece"). Once you insert section markers you can split the piece and give each section its own style, mood, palette, fonts, effects, part switches, unification, typesetting, centre clearance and arrangement seed.</p>
+
+<h3>8.1 Inserting a section</h3>
+<ol class="steps">
+  <li>Find the spot on the timeline and right-click.</li>
+  <li>Choose "Insert section at line N". The section snaps to the nearest line start so it never cuts through a sentence.</li>
+  <li>A green divider appears in the left line list, and a mint dashed line with a section flag appears on the timeline.</li>
+</ol>
+<figure>
+  <img src="assets/en/14-context-menu.png" alt="Timeline context menu: insert section at line 3, jump to cut start, redraw this cut">
+  <figcaption>Fig. 14 ｜ The timeline context menu. When you right-click on a cut, "Jump to cut #NN start" and "Redraw this cut" also appear.</figcaption>
+</figure>
+
+<h3>8.2 Section bar and dividers</h3>
+<p>The section bar always reads left to right "Whole piece → Section 1 → Section 2 …". <strong>"Whole piece" is not Section 1</strong>: it holds the song's base settings and also covers everything before Section 1 (intro, silence); the first inserted section is what gets called "Section 1". So even with a single section you can always return to "Whole piece" to change the overall look, and the two never overwrite each other. The lock button shares the same row on the right of the section bar instead of taking a row of its own.</p>
+<figure class="small">
+  <img src="assets/en/15-section-bar.png" alt="Left column section switcher: Whole piece, Section 1, Section 2, with the section lock button on the right">
+  <figcaption>Fig. 15 ｜ The section bar: "Whole piece" edits the whole, "Section 1 / Section 2" edit their sections, and the current target is highlighted; the same row shows "Lock section" on the right.</figcaption>
+</figure>
+<div class="imgrow">
+  <figure>
+    <img src="assets/en/16-line-list-sections.png" alt="Section divider in the line list labelled Section 1, from line 3, edit this section">
+    <figcaption>Fig. 16 ｜ Divider in the line list: section name (Section 1), start line (from line 3) and "Edit this section". Clicking anywhere on the divider also enters the section.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/en/22-timeline-sections.png" alt="Dashed section lines on the timeline with Section 1 and Section 2 flags">
+    <figcaption>Fig. 17 ｜ Section markers on the timeline: a mint dashed line plus a numbered flag (Section 1, Section 2).</figcaption>
+  </figure>
+</div>
+
+<h3>8.3 Chips and the line list navigate both ways <span class="new">New</span></h3>
+<ul>
+  <li><strong>Click a section chip</strong>: the edit target switches to that section, the line list scrolls to its divider and the playhead jumps to the section start so you can see the picture immediately.</li>
+  <li><strong>Click a line inside a section</strong>: the edit target switches to that section and the highlight follows; the line list is not rebuilt and the scroll position does not jump.</li>
+  <li><strong>Click the timeline or drag the playhead</strong>: the left column switches to the section under the playhead, scrolls to the matching line and highlights it for about 1.2 seconds, so no manual searching. Left→centre and centre→left both work.</li>
+</ul>
+<figure>
+  <img src="assets/en/17-section-editing.png" alt="Left column while editing Section 1: the section bar highlights Section 1 and the line list shows the divider at the section start">
+  <figcaption>Fig. 18 ｜ Editing "Section 1": the section bar is highlighted, the lock button reads "Lock section 0/1", and style or effect changes now affect this section only.</figcaption>
+</figure>
+
+<h3>8.4 Editing or deleting a section</h3>
+<p>Right-click on the timeline inside a section and the menu gains "Edit Section N" and "Delete the Section N marker…".</p>
+<figure class="small">
+  <img src="assets/en/20-context-menu-section.png" alt="Context menu inside a section: edit Section 2, delete the Section 2 marker, insert section at line 4">
+  <figcaption>Fig. 19 ｜ The in-section context menu. The delete item is red text that only gains a red background on hover, to avoid mis-clicks.</figcaption>
+</figure>
+<p>Deleting a marker <strong>does not delete lyrics or cuts</strong>; it only removes the marker and merges the two neighbouring sections. Which section's style the merged part uses is decided by four buttons in the dialog.</p>
+<figure>
+  <img src="assets/en/21-delete-modal.png" alt="Delete section marker dialog: keep previous style, keep next style, redraw style, cancel">
+  <figcaption>Fig. 20 ｜ The delete-marker confirmation: the title asks "Delete the marker?", the body explains that Section 2 will merge into the previous section and that lyrics and cuts are not removed.</figcaption>
+</figure>
+<table>
+  <tr><th>Button</th><th>Result</th></tr>
+  <tr><td>Keep previous style</td><td>The merged part uses the previous section's settings and the next section's overrides are discarded</td></tr>
+  <tr><td>Keep next style</td><td>The merged part uses the next section's settings and the previous section's overrides are discarded</td></tr>
+  <tr><td>Redraw style</td><td>Randomizes the merged part afresh, keeping neither section's old settings</td></tr>
+  <tr><td>Cancel</td><td>Nothing happens and the marker stays</td></tr>
+</table>
+<div class="note">
+  <p><span class="label">Three ways to cancel</span>　Clicking no button, pressing <kbd>Esc</kbd> and clicking outside all count as cancel. After deleting, <kbd>Ctrl</kbd>+<kbd>Z</kbd> restores the marker and both sections' settings.</p>
+</div>
+
+<h2 id="s9">9. Lines, cuts and the timeline</h2>
+<h3>9.1 What each row in the left column can do</h3>
+<table>
+  <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td>Time at the start of the row (e.g. 0.40, 1.06)</td><td>The cut's start time; edit it directly, or drag the line end on the timeline</td></tr>
+  <tr><td>Layout dropdown</td><td>The cut's layout (e.g. "large inset text", "beyond the frame", "single-character emphasis")</td></tr>
+  <tr><td>＋ / trash</td><td>Add or remove a cut on this line</td></tr>
+  <tr><td>Cut count / layout</td><td>How many cuts this line splits into by default and how layouts are distributed; the number in "Auto (3)" is the actual cut count</td></tr>
+  <tr><td>Pencil</td><td>Edit this line's lyric text directly</td></tr>
+  <tr><td>Tap icon</td><td>Tap along with the music starting from this line (see 9.4)</td></tr>
+  <tr><td>🎲</td><td>Redraw this line only (<kbd>D</kbd>)</td></tr>
+  <tr><td>Lock</td><td>Lock this line so randomizing leaves it alone (<kbd>L</kbd>)</td></tr>
+</table>
+
+<h3>9.2 Dragging line ends and interludes</h3>
+<ul>
+  <li>The small triangle at the top of the timeline is a line divider; drag it to change the line's duration. Lyrics are not edited while dragging; gaps are checked when you release.</li>
+  <li>When a long gap appears between two lines, an interlude is added automatically and its length matches the gap (for example <code>[interlude 29.60]</code>).</li>
+  <li>One drag adds at most one interlude, so dragging never inserts a series of them.</li>
+  <li>To pin an interlude to a fixed length, write <code>[interlude 8]</code> in the lyrics.</li>
+</ul>
+
+<h3>9.3 The bottom cut picker</h3>
+<p>Click any cut on the timeline and an info bar plus cut picker appears under the preview: categories such as layout, in, out, hold and decoration on the left, candidate techniques on the right. Changes here affect the current cut only and lock its line automatically. The info bar always reserves two lines (about 58 px), so switching cuts or changing the number of candidate cards no longer makes it jump and never squeezes the preview.</p>
+
+<h3>9.4 Tapping along with the music</h3>
+<figure>
+  <img src="assets/en/28-tap-panel.png" alt="Per-line tap sync panel with start tapping, back and cut switching buttons">
+  <figcaption>Fig. 21 ｜ The panel that opens from a line's tap icon: while playing, <kbd>Space</kbd> marks a cut, <kbd>Tab</kbd> switches cut and <kbd>Backspace</kbd> steps back. When the panel is open the sticky control area yields its height.</figcaption>
+</figure>
+
+<h2 id="s10">10. The four tabs in detailed mode</h2>
+<h3>10.1 Style</h3>
+<figure>
+  <img src="assets/en/24-style-tab.png" alt="Style tab: grid of style cards, fonts, palette and other settings">
+  <figcaption>Fig. 22 ｜ The Style tab: style cards on top (also carrying origin badges) and details such as fonts and palette below. Picking a card applies it immediately and turns off the custom palette.</figcaption>
+</figure>
+
+<h3>10.2 Effects <span class="new">Reordered</span></h3>
+<p>The Effects tab is laid out top to bottom in blocks: the two master switches for unification and typesetting at the top (typesetting controls tracking, particles, Latin sizing and lead time as a whole); sliders for motion strength, glitch, colour offset, decoration amount, cut density, texture and background switching in the middle; then hide decorative numbers, hide decorative times and flash; then stepped motion and HUD; the seed takes the final row on its own.</p>
+<figure>
+  <img src="assets/en/10-fx-tab.png" alt="Effects tab: unification and typesetting, slider group, hide decorative numbers/times, flash, stepped motion, HUD, seed">
+  <figcaption>Fig. 23 ｜ The new order of the Effects tab. Every slider, switch and dropdown has a hover tip, and sliders also spell out what their current value means (for example roughly how many seconds a cut lasts).</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">Locks</span>　Each slider has a lock on its right; locked parameters are not changed by randomizing. "New seed" beside the seed changes only the arrangement, never the style or palette.</p>
+</div>
+
+<h3>10.3 Techniques and tag filtering <span class="new">New</span></h3>
+<p>The Techniques tab keeps its name filter at the top, and this version adds a <span class="ui">Filter by tag</span> button to its right. It opens a multi-select menu in two groups: "Source" reuses exactly the sources of the style selector and the badges (add-on set, add-on set 2, Japanese, horror, text PV, kinetic, beat, layout, spatial, letter PV, lyrical), while "Effect tags" below covers subjects such as graphic, pop, magazine, emotional, soft, glitch and horror; the number at the right of each item is its hit count.</p>
+<p>The menu is capped at about 58vh with a permanent scrollbar, so the wheel keeps scrolling and new tags are never pushed out of sight as they used to be; "Clear / Close" is pinned at the bottom so you never scroll to reach it.</p>
+<figure>
+  <img src="assets/en/12-tag-menu.png" alt="Tag filter menu: 11 source items on top (add-on set, add-on set 2, Japanese, horror, text PV, kinetic, beat, layout, spatial, letter PV, lyrical), effect tag group below">
+  <figcaption>Fig. 24 ｜ The tag filter menu: "Source" on top (the same taxonomy as the badges, 11 items, each with its badge and count) and "Effect tags" below; the menu scrolls with the wheel and "Clear / Close" stays fixed at the bottom.</figcaption>
+</figure>
+<p>Filter rules:</p>
+<ul>
+  <li>Tags are combined with <strong>OR</strong>: a part stays if it matches any selected tag. Source tags and effect tags can be mixed with the same rule.</li>
+  <li>The tag result is then combined with the name filter using <strong>AND</strong>: both conditions must hold.</li>
+  <li>Each group heading shows its hit count (for example "12/48"); groups with no hits collapse automatically, so you do not have to scan them.</li>
+  <li>Neither tag nor name filtering changes any switch state; they only hide parts you cannot see for the moment.</li>
+</ul>
+<figure>
+  <img src="assets/en/13-tech-filtered.png" alt="After selecting a tag, the Techniques tab shows only matching groups and parts">
+  <figcaption>Fig. 25 ｜ The Techniques tab after selecting one tag: only matching groups remain and the headings show hit counts.</figcaption>
+</figure>
+
+<h3>10.4 Export</h3>
+<figure>
+  <img src="assets/en/25-export-tab.png" alt="Export tab: aspect ratio, resolution, frame rate, quality, background, centre clearance, export range and export buttons">
+  <figcaption>Fig. 26 ｜ The Export tab: aspect ratio, resolution, frame rate, quality, background (normal / green / black), centre clearance, whether to include music, export range, and buttons such as "Export MP4".</figcaption>
+</figure>
+<div class="note">
+  <p><span class="label">Frame-rate wording</span>　The two fps labels on the Simplified Chinese export page now read 帧率; Japanese, English and Traditional Chinese still show fps. This is intentional, so the wording still lines up with the original documentation.</p>
+</div>
+
+<h2 id="s11">11. Easy mode</h2>
+<p>Easy mode hides rarely used parameters and keeps only Randomize, theme, part switches, a summary of the current version and "Change only this". It suits quick outputs, or handing the tool to someone who does not know the parameters.</p>
+<figure>
+  <img src="assets/en/26-easy-panel.png" alt="Easy mode right column: Randomize, theme, previous/next, part switches, current version">
+  <figcaption>Fig. 27 ｜ Easy mode: Randomize, theme and version history at the top, part switches and the current version summary below. Scroll further down for "Change only this".</figcaption>
+</figure>
+<figure class="small">
+  <img src="assets/en/27-easy-grid.png" alt="Easy mode change only this: change style, palette, mood, arrangement">
+  <figcaption>Fig. 28 ｜ Change only this: change style / palette / mood / arrangement.</figcaption>
+</figure>
+<div class="tip">
+  <p><span class="label">Suggestion</span>　Start with "Randomize" to find a direction, fine-tune with "Change only this" in easy mode, and finish with fonts and export in detailed mode.</p>
+</div>
+
+<h2 id="s12">12. Save, open and export</h2>
+<h3>12.1 Project files</h3>
+<ul>
+  <li><strong>Save</strong>: packs lyrics, music, every setting, sections and per-line adjustments into one <code>.json</code> project file. A large file is normal because it embeds the song audio.</li>
+  <li><strong>Open</strong>: reads a project file and replaces the current project; the undo history is cleared.</li>
+  <li><strong>Autosave</strong>: the local draft saves about 0.7 seconds after you stop and survives a reload; before switching computers or clearing browser data, still save manually.</li>
+  <li><strong>Reset</strong>: clears lyrics, song, settings and history and returns to the initial state; this cannot be undone.</li>
+</ul>
+<h3>12.2 Export</h3>
+<p>"Export MP4" is the usual choice. For long songs or 1080p and above, if browser memory runs short, use "MP4 (for large videos, saved straight to a file)" (Chrome / Edge). For post-production, export with "transparent PNG foreground / background (ZIP)" or with a green or black background.</p>
+<div class="note">
+  <p><span class="label">About fonts</span>　The editor interface uses the system default font (Microsoft YaHei or PingFang on Chinese systems, Segoe UI on English ones, and so on). The lyrics use fonts chosen by style presets and font settings; the two do not affect each other.</p>
+</div>
+
+<h2 id="s13">13. Shortcuts and FAQ</h2>
+<h3>13.1 Shortcuts</h3>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
+  <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Back / forward one frame; hold <kbd>Shift</kbd> for one second</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Randomize (asks for confirmation)</td></tr>
+  <tr><td><kbd>D</kbd></td><td>Redraw the line under the playhead</td></tr>
+  <tr><td><kbd>L</kbd></td><td>Lock / unlock the line under the playhead</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Redo</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Close a dialog or menu; end tapping while in tap mode</td></tr>
+</table>
+
+<h3>13.2 FAQ</h3>
+<h4>Where did "Shuffle / Randomize" go from the transport bar</h4>
+<p>They moved below the "Lines &amp; cuts" heading in the left column and now share one row: "Style: any → Randomize → Shuffle". The transport keeps only play, progress, loop, volume and history.</p>
+<h4>What is the difference between "Whole piece" and "Section 1"</h4>
+<p>"Whole piece" holds the song's base settings and also covers the intro and silence before Section 1; "Section 1" is the first inserted section. Sections are numbered from Section 1, so there is no longer a missing whole-piece button or a first section labelled Section 2. Click "Whole piece" to change the overall look, or a section name to change just that part.</p>
+<h4>Why does the export page say 帧率 instead of fps</h4>
+<p>The Simplified Chinese edition translates fps as 帧率 throughout; Japanese, English and Traditional Chinese still use fps. The behaviour is identical.</p>
+<h4>39 styles is a lot — how do I find one quickly</h4>
+<p>Type a keyword into the search box at the top of the style menu; you can also "Select all" and untick, or "Clear" to return to unconstrained.</p>
+<h4>How is "Lock section" different from "Lock whole piece"</h4>
+<p>"Lock whole piece" counts and acts on every line in the song; inside a section the button becomes "Lock section" and counts and acts on that section's lines only. Returning to "Whole piece" restores the whole-piece count.</p>
+<h4>Dragging or collapsing the columns does nothing</h4>
+<p>Dragging and collapsing switch off when the window is 1180 px wide or narrower, or on the mobile interface. Widen the window to use them; double-clicking a splitter restores the default width.</p>
+<h4>I cannot see the random buttons while scrolling</h4>
+<p>The "Lines &amp; cuts" control area is sticky in this version, so it should stay pinned at the top of the left column. If it does not, make sure the left side is scrolling the line list rather than the whole page.</p>
+<h4>I randomised but the picture barely changed</h4>
+<p>Check the counter at the top of the left column. When the whole piece is locked, randomizing only changes the global style and palette, never in-line layouts. Unlock a line to free it, or click "Unlock whole piece" to free everything.</p>
+<h4>Does clicking the timeline make the left column follow</h4>
+<p>Yes. Clicking the timeline or dragging the playhead switches the left column to the section under the playhead, scrolls to the line and highlights it for about 1.2 seconds — the exact mirror of "click a line, the timeline locates it".</p>
+<h4>Does the bottom info bar jump when I switch cuts</h4>
+<p>No. The centre bottom bar reserves two lines (about 58 px), so a changing number of candidate cards only rewraps inside that space while the preview keeps its height.</p>
+<h4>I randomised several times and want to go back to the start</h4>
+<p>Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> repeatedly, one version per press, or step back with "◀ Previous" on the transport. Undo holds up to 200 steps.</p>
+<h4>Does deleting a section delete lyrics</h4>
+<p>No. Only the marker is removed and the two neighbouring sections merge; lyrics and cuts are kept, and the merged part uses the style you choose.</p>
+<h4>Where do I see a section's seed</h4>
+<p>Enter that section, open detailed mode → Effects, and the field beside the seed shows "This section" or "Inherit whole piece".</p>
+<h4>There are too many badges to read</h4>
+<p>Hover over a badge for the full description; Chapter 4 also has the complete table. Badges show origin only and never change how things work.</p>
+<h4>Do tag filtering and name filtering conflict</h4>
+<p>No. Tags are unioned first and then intersected with the name filter; you can use both together or just one.</p>
+<h4>Why is there a "Source" group among the tags</h4>
+<p>"Source" uses the same definitions as the style selector and part badges on the left (add-on set / Japanese / horror / beat / layout / spatial / letter PV / lyrical and so on, 11 items), so filtered results match the sources you see on the badges. Keep scrolling for subject tags under "Effect tags".</p>
+
+<footer style="margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)">
+  <p>JIZURA User Manual · Author Zack-HaozhengLiu · 2026-12-11</p>
+  <p>This work is an unofficial fork based on <a href="https://github.com/852wa/JIZURA">JIZURA</a> v0.13.0 by hakoniwa (MIT License). The software is provided "as is" without warranty; rights in the lyrics and music of any output remain with their respective owners.</p>
+  <p><a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio">GitHub repository</a>　·　<a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/docs/research/index.md">Full research documentation</a>　·　<a href="https://github.com/Zack-HaozhengLiu/jizura-lyric-studio/blob/main/LICENSE">License</a></p>
+</footer>
+
+</div>
+</body>
+</html>
