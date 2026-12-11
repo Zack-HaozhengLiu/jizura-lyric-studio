@@ -20,9 +20,10 @@ def build(lang):
     folder = dict((c, f) for c, f, _, _ in i18n.EDITIONS)[lang]
     canonical = i18n.BASE + (folder + '/' if folder else '')
     language_nav = i18n.nav(lang)
-    # [JZ-CUSTOM] @DOCROOT@ = その言語フォルダーからルートまでの相対パス、@MANUAL@ = その言語の説明書ファイル名
+    # [JZ-CUSTOM] @SITE@ = 公開サイトの絶対 URL、@MANUAL@ = その言語の説明書ファイル名。
+    # 説明書リンクは絶対 URL にしておき、ローカルで index.html を直接開いても同じ説明書へ飛べるようにする
     body = (read('app/body.html').replace('@VERSION@', VERSION)
-            .replace('@DOCROOT@', '../' if folder else '')
+            .replace('@SITE@', i18n.BASE)
             .replace('@MANUAL@', 'manual-' + lang.lower() + '.html')
             .replace('    <div class="acts">', '    ' + language_nav + '\n    <div class="acts">', 1))
     if english: body = localize_body(body)
